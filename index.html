@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movement Disorders — Clinical Resource</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --bg2: #161b22;
+  --bg3: #1c2330;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.15);
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --accent2: #3fb950;
+  --warn: #d29922;
+  --danger: #f85149;
+  --purple: #bc8cff;
+  --teal: #39d353;
+  --coral: #ff7b72;
+  --amber: #e3b341;
+  --info-bg: rgba(88,166,255,0.08);
+  --info-border: rgba(88,166,255,0.3);
+  --success-bg: rgba(63,185,80,0.08);
+  --success-border: rgba(63,185,80,0.3);
+  --warn-bg: rgba(210,153,34,0.08);
+  --warn-border: rgba(210,153,34,0.3);
+  --danger-bg: rgba(248,81,73,0.08);
+  --danger-border: rgba(248,81,73,0.3);
+  --purple-bg: rgba(188,140,255,0.08);
+  --purple-border: rgba(188,140,255,0.3);
+  --r: 8px;
+  --r-lg: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Layout */
+.app { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 100;
+}
+.sidebar-logo {
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-logo h1 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+.sidebar-logo p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+  font-family: 'Source Code Pro', monospace;
+}
+.nav-section { padding: 12px 8px 4px; }
+.nav-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0 8px;
+  margin-bottom: 4px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--r);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--muted);
+  transition: all 0.15s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+.nav-item:hover { background: var(--bg3); color: var(--text); }
+.nav-item.active { background: var(--info-bg); color: var(--accent); border: 1px solid var(--info-border); }
+.nav-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.sidebar-footer {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.sidebar-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.sidebar-footer a:hover { text-decoration: underline; }
+
+.main { margin-left: 240px; flex: 1; padding: 32px; min-width: 0; }
+.page { display: none; animation: fadeIn 0.2s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Page header */
+.page-header { margin-bottom: 24px; }
+.page-header h2 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.page-header p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+/* Cards */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.card-sm { padding: 14px 16px; }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.badge-blue { background: var(--info-bg); color: var(--accent); border: 1px solid var(--info-border); }
+.badge-green { background: var(--success-bg); color: var(--accent2); border: 1px solid var(--success-border); }
+.badge-yellow { background: var(--warn-bg); color: var(--amber); border: 1px solid var(--warn-border); }
+.badge-red { background: var(--danger-bg); color: var(--coral); border: 1px solid var(--danger-border); }
+.badge-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+.badge-gray { background: rgba(139,148,158,0.1); color: var(--muted); border: 1px solid var(--border2); }
+
+/* Pearl/callout */
+.pearl {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--amber);
+  margin-top: 12px;
+  line-height: 1.6;
+}
+.pearl::before { content: '◆ '; font-size: 10px; }
+.info-box {
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--accent);
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.danger-box {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--coral);
+  line-height: 1.6;
+}
+.success-box {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--accent2);
+  line-height: 1.6;
+}
+
+/* Tables */
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border2);
+  font-weight: 600;
+  text-align: left;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.tbl td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:hover td { background: var(--bg3); }
+.present { color: var(--coral); font-weight: 500; }
+.absent { color: var(--muted); }
+
+/* Grid helpers */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.row { display: flex; gap: 8px; margin-bottom: 7px; font-size: 13px; }
+.lbl { color: var(--muted); font-weight: 500; min-width: 110px; flex-shrink: 0; }
+.val { color: var(--text); line-height: 1.5; }
+.divider { height: 1px; background: var(--border); margin: 14px 0; }
+
+/* Feature tags */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tag {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.tag-red { background: var(--danger-bg); border-color: var(--danger-border); color: var(--coral); }
+.tag-blue { background: var(--info-bg); border-color: var(--info-border); color: var(--accent); }
+.tag-green { background: var(--success-bg); border-color: var(--success-border); color: var(--accent2); }
+
+/* Step cards */
+.step-card {
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+}
+.step-card.s-blue { border-color: var(--info-border); background: var(--info-bg); }
+.step-card.s-green { border-color: var(--success-border); background: var(--success-bg); }
+.step-card.s-red { border-color: var(--danger-border); background: var(--danger-bg); }
+.step-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.step-num {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600;
+  flex-shrink: 0;
+}
+.sn-blue { background: rgba(88,166,255,0.15); color: var(--accent); }
+.sn-green { background: rgba(63,185,80,0.15); color: var(--accent2); }
+.sn-red { background: rgba(248,81,73,0.15); color: var(--coral); }
+.step-title { font-size: 15px; font-weight: 600; color: var(--text); }
+.step-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* Flag items */
+.flag-item { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.flag-item:last-child { border-bottom: none; }
+.fi-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); margin-top: 5px; flex-shrink: 0; }
+.fi-dot-green { background: var(--accent2); }
+.fi-title { font-weight: 500; color: var(--coral); font-size: 13px; margin-bottom: 2px; }
+.fi-title-green { color: var(--accent2); }
+.fi-body { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* Survival boxes */
+.survival-row { display: flex; gap: 12px; margin-bottom: 16px; }
+.survival-card { flex: 1; border-radius: var(--r); padding: 16px; text-align: center; }
+.survival-num { font-family: 'Libre Baskerville', serif; font-size: 36px; font-weight: 700; }
+.survival-label { font-size: 11px; margin-top: 4px; line-height: 1.4; }
+.s-good { background: var(--success-bg); border: 1px solid var(--success-border); }
+.s-good .survival-num { color: var(--accent2); }
+.s-good .survival-label { color: var(--accent2); }
+.s-bad { background: var(--danger-bg); border: 1px solid var(--danger-border); }
+.s-bad .survival-num { color: var(--coral); }
+.s-bad .survival-label { color: var(--coral); }
+
+/* --- QUIZ STYLES --- */
+.quiz-container { max-width: 720px; }
+.quiz-stats { display: flex; gap: 10px; margin-bottom: 20px; }
+.stat-box {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 12px;
+  text-align: center;
+}
+.stat-val { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--text); }
+.stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.progress-wrap { margin-bottom: 20px; }
+.progress-track { height: 4px; background: var(--bg3); border-radius: 2px; }
+.progress-fill { height: 4px; background: var(--accent); border-radius: 2px; transition: width 0.4s ease; }
+.progress-label { font-size: 11px; color: var(--muted); margin-bottom: 6px; font-family: 'Source Code Pro', monospace; }
+.q-card {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.7;
+  font-weight: 400;
+}
+.q-category {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 8px;
+  font-family: 'Source Code Pro', monospace;
+}
+.opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.opt {
+  padding: 11px 16px;
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  font-size: 13px;
+  cursor: pointer;
+  background: var(--bg2);
+  color: var(--text);
+  text-align: left;
+  transition: all 0.15s;
+  line-height: 1.5;
+  font-family: 'Source Sans 3', sans-serif;
+}
+.opt:hover:not(:disabled) { background: var(--bg3); border-color: var(--accent); color: var(--accent); }
+.opt.correct { background: var(--success-bg); border-color: var(--success-border); color: var(--accent2); }
+.opt.wrong { background: var(--danger-bg); border-color: var(--danger-border); color: var(--coral); }
+.explanation {
+  border-radius: var(--r);
+  padding: 12px 14px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+.exp-correct { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--accent2); }
+.exp-wrong { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--coral); }
+.btn {
+  padding: 9px 18px;
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  background: none;
+  color: var(--text);
+  font-size: 13px;
+  font-family: 'Source Sans 3', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn:hover { background: var(--bg3); border-color: var(--accent); color: var(--accent); }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+.btn-primary:hover { opacity: 0.85; color: var(--bg); }
+.quiz-result {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 28px;
+  text-align: center;
+}
+.result-score {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.result-msg { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+.result-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+.result-breakdown { display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; }
+.rb { font-size: 13px; }
+.rb-val { font-size: 22px; font-weight: 700; display: block; font-family: 'Libre Baskerville', serif; }
+.rb-c { color: var(--accent2); }
+.rb-w { color: var(--coral); }
+
+/* Imaging box */
+.imaging-box {
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--accent);
+  line-height: 1.6;
+}
+.imaging-box strong { display: block; font-weight: 600; margin-bottom: 4px; }
+
+/* Strategy items */
+.strategy-item { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.strategy-item:last-child { border-bottom: none; }
+.si-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--info-bg); border: 1px solid var(--info-border);
+  color: var(--accent); font-size: 11px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+}
+.si-title { font-weight: 500; color: var(--text); margin-bottom: 2px; font-size: 13px; }
+.si-body { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* On/Off boxes */
+.on-box { background: var(--success-bg); border: 1px solid var(--success-border); border-radius: var(--r); padding: 14px; }
+.off-box { background: var(--danger-bg); border: 1px solid var(--danger-border); border-radius: var(--r); padding: 14px; }
+.on-box .state-label { font-weight: 600; color: var(--accent2); margin-bottom: 5px; font-size: 14px; }
+.off-box .state-label { font-weight: 600; color: var(--coral); margin-bottom: 5px; font-size: 14px; }
+.on-box .state-body { font-size: 12px; color: var(--accent2); line-height: 1.6; }
+.off-box .state-body { font-size: 12px; color: var(--coral); line-height: 1.6; }
+
+/* DBS boxes */
+.dbs-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.dbs-card { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--r); padding: 12px; }
+.dbs-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.dbs-body { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* Timeline cards */
+.timeline-wrap { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; margin-bottom: 12px; }
+.tl-stage { flex: 1; padding: 14px 12px; border-right: 1px solid var(--border); }
+.tl-stage:last-child { border-right: none; }
+.tl-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 10px; }
+.sm { display: block; border-radius: 4px; padding: 3px 8px; font-size: 11px; margin-bottom: 4px; }
+.sm-motor { background: rgba(210,153,34,0.15); color: var(--amber); }
+.sm-nonmotor { background: rgba(248,81,73,0.1); color: var(--coral); }
+.tl-time { font-size: 10px; color: var(--muted); margin-top: 8px; font-family: 'DM Mono', monospace; }
+
+/* Drug pro/con */
+.pro { color: var(--accent2); }
+.con { color: var(--coral); }
+
+/* Misc */
+.cause-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.cause-card { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--r); padding: 11px 12px; }
+.cause-title { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.cause-ex { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+.criteria-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.criteria-card { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--r); padding: 12px; }
+.criteria-title { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.criteria-body { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.connector { text-align: center; padding: 4px 0; color: var(--border2); font-size: 18px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { width: 200px; min-width: 200px; }
+  .main { margin-left: 200px; padding: 20px; }
+}
+
+/* Quiz count selector buttons */
+.q-count-btn {
+  padding: 8px 18px;
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  background: var(--bg2);
+  color: var(--text);
+  font-size: 13px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.q-count-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--info-bg); }
+.q-count-btn.selected { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <h1>Movement Disorders</h1>
+      <p>Clinical Resource</p>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Foundations</div>
+      <button class="nav-item active" onclick="showPage('phenomenology')">
+        <span class="nav-dot" style="background:#58a6ff"></span>Movement Phenomenology
+      </button>
+      <button class="nav-item" onclick="showPage('tremor')">
+        <span class="nav-dot" style="background:#bc8cff"></span>Tremor Classification
+      </button>
+      <button class="nav-item" onclick="showPage('examination')">
+        <span class="nav-dot" style="background:#3fb950"></span>Examination Approach
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Parkinson's Disease</div>
+      <button class="nav-item" onclick="showPage('diagnosis')">
+        <span class="nav-dot" style="background:#e3b341"></span>Diagnostic Framework
+      </button>
+      <button class="nav-item" onclick="showPage('timeline')">
+        <span class="nav-dot" style="background:#ff7b72"></span>Disease Timeline
+      </button>
+      <button class="nav-item" onclick="showPage('treatment')">
+        <span class="nav-dot" style="background:#58a6ff"></span>Treatment
+      </button>
+      <button class="nav-item" onclick="showPage('motorfluc')">
+        <span class="nav-dot" style="background:#d29922"></span>Motor Fluctuations
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Atypical Syndromes</div>
+      <button class="nav-item" onclick="showPage('parkinsonism')">
+        <span class="nav-dot" style="background:#bc8cff"></span>Causes of Parkinsonism
+      </button>
+      <button class="nav-item" onclick="showPage('atypical')">
+        <span class="nav-dot" style="background:#ff7b72"></span>PSP / CBD / MSA
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Assessment</div>
+      <button class="nav-item" onclick="showPage('quiz')">
+        <span class="nav-dot" style="background:#3fb950"></span>Quiz (70+ questions)
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      &copy; <span id="footer-year"></span> <a href="https://thesamagp.com/" target="_blank" rel="noopener">The Sama GP</a><br>
+      Educational use only.
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- ===================== PHENOMENOLOGY ===================== -->
+    <div id="page-phenomenology" class="page active">
+      <div class="page-header">
+        <h2>Movement Phenomenology</h2>
+        <p>The classification of abnormal movements by their character — the foundation for all movement disorder diagnosis.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">The two categories</div>
+        <div class="grid-2">
+          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:14px;">
+            <div style="font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px">Hypokinetic</div>
+            <div style="font-size:13px;color:var(--text)">Diminished movement. Cardinal example: <strong>Parkinsonism</strong> (bradykinesia, rigidity, resting tremor).</div>
+          </div>
+          <div style="background:var(--info-bg);border:1px solid var(--info-border);border-radius:var(--r);padding:14px;">
+            <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:4px">Hyperkinetic</div>
+            <div style="font-size:13px;color:var(--text)">Excessive movement. Includes tremor, dystonia, chorea, tics, and myoclonus.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Hyperkinetic movement disorders</div>
+        <div class="grid-2">
+
+          <div style="border:1px solid var(--border);border-radius:var(--r);padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span style="font-size:14px;font-weight:600;color:var(--text)">Tremor</span>
+              <span class="badge badge-blue">Rhythmic</span>
+            </div>
+            <div class="row"><span class="lbl">Character</span><span class="val">Regular, rhythmic oscillation — the only truly regular hyperkinetic movement</span></div>
+            <div class="row"><span class="lbl">Timing</span><span class="val">Rest (PD), action, postural</span></div>
+            <div class="row"><span class="lbl">Suppress</span><span class="val">Difficult</span></div>
+            <div class="tags">
+              <span class="tag tag-blue">Rhythmic</span>
+              <span class="tag tag-blue">Oscillatory</span>
+              <span class="tag">Action or rest</span>
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--border);border-radius:var(--r);padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span style="font-size:14px;font-weight:600;color:var(--text)">Dystonia</span>
+              <span class="badge badge-yellow">Patterned</span>
+            </div>
+            <div class="row"><span class="lbl">Character</span><span class="val">Sustained, patterned muscle contractions — predictable postures</span></div>
+            <div class="row"><span class="lbl">Key feature</span><span class="val">Sensory trick (geste antagoniste) — unique to dystonia</span></div>
+            <div class="row"><span class="lbl">Context</span><span class="val">Task-specific (writer's cramp), postural, or at rest (severe)</span></div>
+            <div class="tags">
+              <span class="tag tag-red">Patterned</span>
+              <span class="tag tag-red">Sensory trick</span>
+              <span class="tag">Task-specific</span>
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--border);border-radius:var(--r);padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span style="font-size:14px;font-weight:600;color:var(--text)">Chorea</span>
+              <span class="badge badge-green">Random</span>
+            </div>
+            <div class="row"><span class="lbl">Character</span><span class="val">Random, flowing, dance-like — migrates unpredictably between body parts</span></div>
+            <div class="row"><span class="lbl">Key feature</span><span class="val">Motor impersistence (cannot sustain tongue protrusion), milkmaid's grip</span></div>
+            <div class="row"><span class="lbl">Masking</span><span class="val">Parakinesia — patient incorporates movement into purposeful gesture</span></div>
+            <div class="tags">
+              <span class="tag tag-red">Random</span>
+              <span class="tag tag-red">Motor impersistence</span>
+              <span class="tag">Parakinesia</span>
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--border);border-radius:var(--r);padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span style="font-size:14px;font-weight:600;color:var(--text)">Tics</span>
+              <span class="badge badge-red">Suppressible</span>
+            </div>
+            <div class="row"><span class="lbl">Character</span><span class="val">Rapid, non-rhythmic, stereotyped movements or vocalisations</span></div>
+            <div class="row"><span class="lbl">Key feature</span><span class="val">Premonitory urge — uncomfortable sensation relieved by performing the tic</span></div>
+            <div class="row"><span class="lbl">Suppress</span><span class="val">Yes — voluntarily, at cost of building urge. Also suggestible.</span></div>
+            <div class="tags">
+              <span class="tag tag-red">Premonitory urge</span>
+              <span class="tag tag-red">Suppressible</span>
+              <span class="tag">Suggestible</span>
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--border);border-radius:var(--r);padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span style="font-size:14px;font-weight:600;color:var(--text)">Myoclonus</span>
+              <span class="badge badge-purple">Lightning-like</span>
+            </div>
+            <div class="row"><span class="lbl">Character</span><span class="val">Sudden, brief, lightning-fast jerks — too fast to suppress</span></div>
+            <div class="row"><span class="lbl">Types</span><span class="val">Positive (muscle firing) or negative (asterixis — sudden muscle silence)</span></div>
+            <div class="row"><span class="lbl">Key feature</span><span class="val">Speed — briefer than any other hyperkinetic movement</span></div>
+            <div class="tags">
+              <span class="tag tag-red">Lightning-like</span>
+              <span class="tag tag-red">Positive or negative</span>
+              <span class="tag">Cannot suppress</span>
+            </div>
+          </div>
+
+        </div>
+        <div class="pearl">Five bedside differentiators: (1) Suppressibility — only tics. (2) Sensory trick — only dystonia. (3) Rhythm — only tremor. (4) Speed — myoclonus is too fast. (5) Randomness — chorea flows unpredictably.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Quick comparison table</div>
+        <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead><tr>
+            <th>Disorder</th><th>Rhythm</th><th>Suppressible</th><th>Trigger</th><th>Distinguishing clue</th>
+          </tr></thead>
+          <tbody>
+            <tr><td style="font-weight:500">Tremor</td><td>Regular, rhythmic</td><td>Difficult</td><td>Action or rest</td><td>Regularity — metronome-like</td></tr>
+            <tr><td style="font-weight:500">Dystonia</td><td>Non-rhythmic (sustained)</td><td>Partially — sensory trick</td><td>Task-specific, postural</td><td>Geste antagoniste</td></tr>
+            <tr><td style="font-weight:500">Chorea</td><td>Arrhythmic, unpredictable</td><td>Briefly (parakinesia)</td><td>Spontaneous, migrating</td><td>Motor impersistence, milkmaid's grip</td></tr>
+            <tr><td style="font-weight:500">Tics</td><td>Non-rhythmic but stereotyped</td><td>Yes — briefly</td><td>Stress, suggestion</td><td>Premonitory urge</td></tr>
+            <tr><td style="font-weight:500">Myoclonus</td><td>Arrhythmic (sometimes rhythmic)</td><td>Cannot suppress</td><td>Action, stimuli, spontaneous</td><td>Lightning speed, can be negative (asterixis)</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== TREMOR ===================== -->
+    <div id="page-tremor" class="page">
+      <div class="page-header">
+        <h2>Tremor Classification</h2>
+        <p>Classification by when the tremor occurs and what causes it.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Tremor types by timing</div>
+        <div class="grid-2">
+          <div style="border:1px solid var(--success-border);background:var(--success-bg);border-radius:var(--r);padding:14px;">
+            <div style="font-size:13px;font-weight:600;color:var(--accent2);margin-bottom:8px">Resting tremor</div>
+            <div class="row"><span class="lbl" style="min-width:90px">When</span><span class="val">Present at rest, suppressed by voluntary movement, may re-emerge with sustained posture (latency)</span></div>
+            <div class="row"><span class="lbl" style="min-width:90px">Cause</span><span class="val">Parkinsonism (idiopathic PD, atypical syndromes)</span></div>
+            <div class="row"><span class="lbl" style="min-width:90px">Frequency</span><span class="val">4–6 Hz</span></div>
+          </div>
+          <div style="border:1px solid var(--warn-border);background:var(--warn-bg);border-radius:var(--r);padding:14px;">
+            <div style="font-size:13px;font-weight:600;color:var(--amber);margin-bottom:8px">Action tremor</div>
+            <div class="row"><span class="lbl" style="min-width:90px">When</span><span class="val">During voluntary movement or posture holding</span></div>
+            <div class="row"><span class="lbl" style="min-width:90px">Subtypes</span><span class="val">Postural, kinetic, intention (cerebellar)</span></div>
+            <div class="row"><span class="lbl" style="min-width:90px">Frequency</span><span class="val">4–12 Hz depending on type</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Common tremor causes</div>
+        <div class="grid-2">
+          <div style="border:1px solid var(--border);border-radius:var(--r);padding:14px;">
+            <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px">Enhanced physiologic tremor <span class="badge badge-gray">Benign</span></div>
+            <div class="row"><span class="lbl">Character</span><span class="val">Fine, postural, symmetric</span></div>
+            <div class="row"><span class="lbl">Triggers</span><span class="val">Anxiety, adrenergic surge, caffeine, thyroid disease, being in clinic</span></div>
+            <div class="row"><span class="lbl">Key point</span><span class="val">Not persistent, not progressive — resolves when trigger removed</span></div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:var(--r);padding:14px;">
+            <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px">Essential tremor <span class="badge badge-yellow">Most common</span></div>
+            <div class="row"><span class="lbl">Character</span><span class="val">Postural + kinetic, immediate on posture hold, symmetric</span></div>
+            <div class="row"><span class="lbl">Distribution</span><span class="val">Hands/arms most common, also head (yes-yes or no-no) and voice</span></div>
+            <div class="row"><span class="lbl">Test</span><span class="val">Archimedean spiral — jagged, irregular vs smooth normal</span></div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:var(--r);padding:14px;">
+            <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px">Parkinsonian tremor <span class="badge badge-blue">Resting</span></div>
+            <div class="row"><span class="lbl">Character</span><span class="val">"Pill-rolling" — thumb rubs against index/middle finger in circular motion. Multiple joints, multiple planes.</span></div>
+            <div class="row"><span class="lbl">Timing</span><span class="val">At rest, 4–6 Hz. Re-emergent pattern on posture hold (latency before re-appearing)</span></div>
+            <div class="row"><span class="lbl">Asymmetry</span><span class="val">Asymmetric onset — one side first</span></div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:var(--r);padding:14px;">
+            <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px">Cerebellar tremor <span class="badge badge-purple">Intention</span></div>
+            <div class="row"><span class="lbl">Character</span><span class="val">Absent at rest, worsens approaching target (terminal dysmetria)</span></div>
+            <div class="row"><span class="lbl">Exam</span><span class="val">Finger-to-nose: worsens near target. Sit back — full arm stretch required.</span></div>
+            <div class="row"><span class="lbl">Associated</span><span class="val">Wide-based gait, dysdiadochokinesia, dysmetria</span></div>
+          </div>
+        </div>
+        <div class="pearl">Re-emergence trap: after raising arms to posture hold, PD tremor disappears briefly then re-emerges after a latency of seconds. Essential tremor is immediate. Don't call re-emergent tremor "action tremor" and misdiagnose PD as ET.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Key drug causes of tremor</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="tag">Antiarrhythmics</span><span class="tag">Antidepressants (SSRIs, TCAs)</span><span class="tag">Glucocorticoids</span>
+          <span class="tag">Beta-agonists</span><span class="tag">Caffeine</span><span class="tag">Levothyroxine</span>
+          <span class="tag">Mood stabilisers (lithium, valproate)</span><span class="tag">Anti-epileptics</span>
+          <span class="tag">Antipsychotics (D2 blockers)</span><span class="tag">Metoclopramide</span>
+        </div>
+        <div class="pearl">Always take a medication history before labelling a tremor as pathological. Enhanced physiologic tremor from a drug is common and fully reversible.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">DaTScan — what it tells you (and what it doesn't)</div>
+        <div class="grid-2">
+          <div class="success-box">
+            <strong style="display:block;font-weight:600;margin-bottom:4px">Normal DaTScan</strong>
+            Dopaminergic neurons are intact. Strongly supports essential tremor or drug-induced parkinsonism over degenerative disease. Rules out PD, PSP, CBD, MSA.
+          </div>
+          <div class="danger-box">
+            <strong style="display:block;font-weight:600;margin-bottom:4px">Abnormal DaTScan</strong>
+            Dopaminergic neuronal loss is present. Does NOT distinguish PD from PSP, CBD, or MSA — all show reduced uptake. Clinical assessment and response to levodopa still required.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== EXAMINATION ===================== -->
+    <div id="page-examination" class="page">
+      <div class="page-header">
+        <h2>Examination Approach</h2>
+        <p>Systematic bedside assessment of the patient with a movement disorder.</p>
+      </div>
+
+      <div class="step-card s-blue">
+        <div class="step-header">
+          <div class="step-num sn-blue">1</div>
+          <div><div class="step-title">Resting tremor assessment</div><div class="step-sub">Patient seated, arms relaxed in lap, semi-supinated thumbs toward ceiling</div></div>
+        </div>
+        <div class="row"><span class="lbl">Technique</span><span class="val">Observe for 20–30 seconds. Distract with counting backwards to unmask subtle tremor — eliminates voluntary suppression.</span></div>
+        <div class="tags"><span class="tag tag-blue">4–6 Hz pill-rolling suggests PD</span><span class="tag">Re-emergent = PD pattern</span></div>
+      </div>
+
+      <div class="step-card s-blue">
+        <div class="step-header">
+          <div class="step-num sn-blue">2</div>
+          <div><div class="step-title">Postural tremor</div><div class="step-sub">Arms outstretched, fingers spread wide</div></div>
+        </div>
+        <div class="row"><span class="lbl">Technique</span><span class="val">Observe immediately, then wait 10+ seconds. Immediate = ET. After latency = re-emergent PD. Paper trick: place sheet on dorsum to amplify fine tremors.</span></div>
+      </div>
+
+      <div class="step-card s-blue">
+        <div class="step-header">
+          <div class="step-num sn-blue">3</div>
+          <div><div class="step-title">Kinetic & intention tremor (finger-to-nose)</div><div class="step-sub">Sit back — ensure full arm extension to your still finger</div></div>
+        </div>
+        <div class="row"><span class="lbl">Kinetic</span><span class="val">Tremor present throughout movement — essential tremor pattern</span></div>
+        <div class="row"><span class="lbl">Intention</span><span class="val">Tremor worsens specifically approaching the target — cerebellar sign</span></div>
+        <div class="pearl">Ask the patient to stretch as far as possible — a short reach misses distal intention tremor.</div>
+      </div>
+
+      <div class="step-card s-green">
+        <div class="step-header">
+          <div class="step-num sn-green">4</div>
+          <div><div class="step-title">Rigidity</div><div class="step-sub">Passive wrist movement — velocity-independent resistance</div></div>
+        </div>
+        <div class="row"><span class="lbl">Technique</span><span class="val">Ask patient to completely relax and "give you the weight". Passively flex/extend wrist — any direction, any speed.</span></div>
+        <div class="row"><span class="lbl">Activation</span><span class="val">Ask patient to tap contralateral hand on thigh — unmasks subtle rigidity via basal ganglia contralateral overflow.</span></div>
+        <div class="row"><span class="lbl">Cogwheel</span><span class="val">Ratchety interruption of smooth rigidity = rigidity + superimposed tremor. Hallmark of PD.</span></div>
+        <div class="pearl">Spasticity is velocity-dependent (clasp-knife); rigidity is not. This is the key bedside distinction.</div>
+      </div>
+
+      <div class="step-card s-green">
+        <div class="step-header">
+          <div class="step-num sn-green">5</div>
+          <div><div class="step-title">Bradykinesia</div><div class="step-sub">Speed, amplitude, and fatigability</div></div>
+        </div>
+        <div class="row"><span class="lbl">Upper limb</span><span class="val">Finger tapping (index to thumb), hand opening/closing, wrist pronation/supination</span></div>
+        <div class="row"><span class="lbl">Lower limb</span><span class="val">Toe tapping (heel stays down), heel tapping</span></div>
+        <div class="row"><span class="lbl">Look for</span><span class="val">Decrement in amplitude over 10–15 repetitions — the hallmark. Not just slowness.</span></div>
+        <div class="pearl">Pure slowness without decrement is non-specific. Parkinsonism is characterised by fatiguing amplitude.</div>
+      </div>
+
+      <div class="step-card s-green">
+        <div class="step-header">
+          <div class="step-num sn-green">6</div>
+          <div><div class="step-title">Ataxia — finger-to-nose & heel-to-shin</div><div class="step-sub">Cerebellar coordination testing</div></div>
+        </div>
+        <div class="row"><span class="lbl">Dysmetria</span><span class="val">Past-pointing or under-shooting the target</span></div>
+        <div class="row"><span class="lbl">DDK</span><span class="val">Irregular rhythm on alternating movements (dysdiadochokinesia)</span></div>
+        <div class="row"><span class="lbl">Decomposition</span><span class="val">Movement broken into jerky segments</span></div>
+      </div>
+
+      <div class="step-card s-green">
+        <div class="step-header">
+          <div class="step-num sn-green">7</div>
+          <div><div class="step-title">Gait and balance</div><div class="step-sub">Rising from chair, walking, turning</div></div>
+        </div>
+        <div class="row"><span class="lbl">Step length</span><span class="val">Shuffling short steps = Parkinsonism. Wide-based = cerebellar or fear of falling.</span></div>
+        <div class="row"><span class="lbl">Arm swing</span><span class="val">Reduced unilateral arm swing — often earliest Parkinsonian gait sign</span></div>
+        <div class="row"><span class="lbl">Turns</span><span class="val">En bloc turning (multiple small steps, trunk and head together) = Parkinsonism</span></div>
+        <div class="row"><span class="lbl">Tandem</span><span class="val">Heel-to-toe walking sensitively exposes cerebellar midline ataxia</span></div>
+        <div class="row"><span class="lbl">Foot motion</span><span class="val">Festination = accelerating, shuffling forward. Foot dragging. High steppage in foot drop.</span></div>
+      </div>
+
+      <div class="step-card s-red">
+        <div class="step-header">
+          <div class="step-num sn-red">8</div>
+          <div><div class="step-title">Pull test (retropulsion)</div><div class="step-sub">Postural reflex testing — warn patient and supervise closely</div></div>
+        </div>
+        <div class="row"><span class="lbl">Technique</span><span class="val">Stand directly behind patient. Warn them. Firm brisk pull backward on shoulders. Be ready to catch.</span></div>
+        <div class="row"><span class="lbl">Normal</span><span class="val">1–2 corrective steps backward</span></div>
+        <div class="row"><span class="lbl">Impaired</span><span class="val">3+ steps or no correction at all — impaired postural reflexes, major fall risk</span></div>
+        <div class="danger-box" style="margin-top:10px">Never perform without being positioned to catch the patient — some will fall straight back with no corrective response.</div>
+      </div>
+    </div>
+
+    <!-- ===================== DIAGNOSIS ===================== -->
+    <div id="page-diagnosis" class="page">
+      <div class="page-header">
+        <h2>Diagnostic Framework</h2>
+        <p>A three-step approach to evaluating a patient with parkinsonism.</p>
+      </div>
+
+      <div class="step-card s-blue">
+        <div class="step-header">
+          <div class="step-num sn-blue">1</div>
+          <div><div class="step-title">Establish parkinsonism</div><div class="step-sub">Required before asking what is causing it</div></div>
+        </div>
+        <div class="criteria-grid">
+          <div class="criteria-card">
+            <div class="criteria-title">Bradykinesia (mandatory)</div>
+            <div class="criteria-body">Slowness with decrement in amplitude or speed on repetitive movements. Cannot diagnose parkinsonism without this.</div>
+          </div>
+          <div class="criteria-card">
+            <div class="criteria-title">Plus at least one of:</div>
+            <div class="criteria-body"><strong>Rigidity</strong> — velocity-independent resistance.<br><br><strong>Resting tremor</strong> — 4–6 Hz, suppressed by movement.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector">↓</div>
+
+      <div class="step-card s-green">
+        <div class="step-header">
+          <div class="step-num sn-green">2</div>
+          <div><div class="step-title">Support the diagnosis of Parkinson's disease</div><div class="step-sub">Positive features that increase confidence in idiopathic PD</div></div>
+        </div>
+        <div class="flag-item">
+          <div class="fi-dot fi-dot-green"></div>
+          <div><div class="fi-title fi-title-green">Unilateral / asymmetric onset</div><div class="fi-body">PD almost always begins on one side. Symmetric onset from the start is a red flag against PD.</div></div>
+        </div>
+        <div class="flag-item">
+          <div class="fi-dot fi-dot-green"></div>
+          <div><div class="fi-title fi-title-green">Rest tremor (pill-rolling)</div><div class="fi-body">Present in ~70% of PD. Its presence is strongly supportive; absence does not exclude PD.</div></div>
+        </div>
+        <div class="flag-item">
+          <div class="fi-dot fi-dot-green"></div>
+          <div><div class="fi-title fi-title-green">Sustained levodopa response</div><div class="fi-body">Good, maintained response to levodopa is one of the strongest clinical supports. Lack of response should trigger reconsideration.</div></div>
+        </div>
+        <div class="flag-item">
+          <div class="fi-dot fi-dot-green"></div>
+          <div><div class="fi-title fi-title-green">Nonmotor prodromal features</div><div class="fi-body">Hyposmia, REM sleep behaviour disorder, constipation, depression — especially if preceding motor onset by years.</div></div>
+        </div>
+        <div class="flag-item">
+          <div class="fi-dot fi-dot-green"></div>
+          <div><div class="fi-title fi-title-green">Slowly progressive course</div><div class="fi-body">PD progresses over decades. Rapid deterioration suggests an atypical syndrome.</div></div>
+        </div>
+        <div class="flag-item">
+          <div class="fi-dot fi-dot-green"></div>
+          <div><div class="fi-title fi-title-green">Levodopa-induced dyskinesia</div><div class="fi-body">Development of dyskinesias with levodopa is itself supportive — atypical syndromes rarely develop dyskinesias.</div></div>
+        </div>
+      </div>
+
+      <div class="connector">↓</div>
+
+      <div class="step-card s-red">
+        <div class="step-header">
+          <div class="step-num sn-red">3</div>
+          <div><div class="step-title">Consider exclusions and red flags</div><div class="step-sub">Any red flag should prompt reconsideration of the diagnosis</div></div>
+        </div>
+        <div class="flag-item"><div class="fi-dot"></div><div><div class="fi-title">Absent levodopa response</div><div class="fi-body">Most important single red flag. No response to adequate levodopa trial = almost certainly not PD.</div></div></div>
+        <div class="flag-item"><div class="fi-dot"></div><div><div class="fi-title">Absent nonmotor features of PD</div><div class="fi-body">If hyposmia, constipation, REM sleep behaviour disorder, and mood symptoms are all completely absent, PD is less likely.</div></div></div>
+        <div class="flag-item"><div class="fi-dot"></div><div><div class="fi-title">Early prominent gait impairment and falls</div><div class="fi-body">Falls within year 1 — especially backward — points toward PSP. PD preserves postural stability for years.</div></div></div>
+        <div class="flag-item"><div class="fi-dot"></div><div><div class="fi-title">Early dementia</div><div class="fi-body">Dementia within 1 year of motor onset suggests DLB. PD dementia emerges late.</div></div></div>
+        <div class="flag-item"><div class="fi-dot"></div><div><div class="fi-title">Bulbar dysfunction</div><div class="fi-body">Early severe dysarthria or dysphagia suggests PSP or MSA.</div></div></div>
+        <div class="flag-item"><div class="fi-dot"></div><div><div class="fi-title">Early autonomic failure</div><div class="fi-body">Orthostatic hypotension, urinary incontinence, erectile dysfunction disproportionate to motor severity = MSA.</div></div></div>
+        <div class="flag-item"><div class="fi-dot"></div><div><div class="fi-title">History of predisposing conditions</div><div class="fi-body">Dopamine-blocking drugs, prior strokes, TBI, heavy metal/pesticide exposure — all suggest secondary parkinsonism.</div></div></div>
+        <div class="pearl">If a patient is not responding to levodopa as expected, or red flags accumulate, revisit the diagnosis. It is better to reconsider than to continue treating the wrong condition.</div>
+      </div>
+    </div>
+
+    <!-- ===================== TIMELINE ===================== -->
+    <div id="page-timeline" class="page">
+      <div class="page-header">
+        <h2>Disease Timeline</h2>
+        <p>Parkinson's disease progresses through prodromal, early, mid, and late stages over decades.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Symptom progression over time</div>
+        <div class="timeline-wrap">
+          <div class="tl-stage">
+            <div class="tl-label">Prodromal</div>
+            <span class="sm sm-nonmotor">REM sleep behaviour disorder</span>
+            <span class="sm sm-nonmotor">Constipation</span>
+            <span class="sm sm-nonmotor">Depression</span>
+            <span class="sm sm-nonmotor">Anxiety</span>
+            <span class="sm sm-nonmotor">Hyposmia</span>
+            <div class="tl-time">~40s — years before motor Dx</div>
+          </div>
+          <div class="tl-stage">
+            <div class="tl-label">Early</div>
+            <span class="sm sm-motor">Tremor</span>
+            <span class="sm sm-motor">Rigidity</span>
+            <span class="sm sm-motor">Bradykinesia</span>
+            <span class="sm sm-nonmotor">Fatigue</span>
+            <span class="sm sm-nonmotor">Pain</span>
+            <span class="sm sm-nonmotor">Daytime sleepiness</span>
+            <div class="tl-time">~50s — diagnosis made</div>
+          </div>
+          <div class="tl-stage">
+            <div class="tl-label">Mid-stage</div>
+            <span class="sm sm-nonmotor">Orthostatic hypotension</span>
+            <span class="sm sm-nonmotor">Urinary symptoms</span>
+            <span class="sm sm-nonmotor">Psychotic symptoms</span>
+            <span class="sm sm-nonmotor">Visual hallucinations</span>
+            <div class="tl-time">Years post-diagnosis</div>
+          </div>
+          <div class="tl-stage">
+            <div class="tl-label">Late-stage</div>
+            <span class="sm sm-motor">Postural instability</span>
+            <span class="sm sm-motor">Falls</span>
+            <span class="sm sm-nonmotor">Dysphagia</span>
+            <span class="sm sm-nonmotor">Dementia</span>
+            <div class="tl-time">Advanced disease</div>
+          </div>
+        </div>
+        <div class="pearl">By the time motor symptoms appear and the diagnosis is made, roughly 50–70% of dopaminergic neurons in the substantia nigra are already lost. REM sleep behaviour disorder is one of the strongest prodromal markers — high conversion rate to synucleinopathy over 10–15 years.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Key non-motor features of PD (prodromal)</div>
+        <div class="grid-3">
+          <div class="cause-card"><div class="cause-title">Hyposmia</div><div class="cause-ex">Loss of smell — often earliest feature, predates motor symptoms by years. Test with scratch-and-sniff cards.</div></div>
+          <div class="cause-card"><div class="cause-title">REM sleep behaviour disorder</div><div class="cause-ex">Acting out dreams — punching, kicking during sleep. Highly specific prodromal marker for synucleinopathies.</div></div>
+          <div class="cause-card"><div class="cause-title">Constipation</div><div class="cause-ex">Autonomic involvement of enteric nervous system. Can precede motor symptoms by many years.</div></div>
+          <div class="cause-card"><div class="cause-title">Depression / anxiety</div><div class="cause-ex">Dopaminergic and serotonergic involvement. Often predates motor onset. Not merely a reaction to diagnosis.</div></div>
+          <div class="cause-card"><div class="cause-title">Fatigue</div><div class="cause-ex">Common and often underappreciated. Distinct from sleepiness. Can be the most disabling symptom early.</div></div>
+          <div class="cause-card"><div class="cause-title">Hypophonia</div><div class="cause-ex">Soft voice — reduced vocal amplitude. Often noticed by family before the patient.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== TREATMENT ===================== -->
+    <div id="page-treatment" class="page">
+      <div class="page-header">
+        <h2>Treatment of Parkinson's Disease</h2>
+        <p>Pharmacological approaches — when to start, what to use, and how to choose.</p>
+      </div>
+
+      <div class="info-box" style="margin-bottom:16px">
+        First principle: if symptoms are not bothersome and the patient does not want treatment, no medication needs to be prescribed. Initiation is driven by functional impact, not diagnosis alone.
+      </div>
+
+      <div class="card">
+        <div class="card-title">Mechanism overview</div>
+        <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead><tr><th>Class</th><th>Examples</th><th>Mechanism</th><th>Pros</th><th>Cons</th></tr></thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:500;color:var(--accent)">Levodopa</td>
+              <td>Levodopa/carbidopa, levodopa/benserazide</td>
+              <td>Crosses BBB → converted to dopamine by AADC in nigrostriatal neurons</td>
+              <td class="pro">Most effective. Safe. Does not accelerate disease progression.</td>
+              <td class="con">Motor fluctuations, dyskinesias, GI SE, multiple daily doses, impulse control</td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;color:var(--amber)">Dopamine agonists</td>
+              <td>Pramipexole, ropinirole, rotigotine, apomorphine</td>
+              <td>Directly stimulate D1/D2 receptors — bypass degenerating presynaptic neuron</td>
+              <td class="pro">Less dyskinesia. Longer lasting. Once or twice daily dosing.</td>
+              <td class="con">More cognitive/psychiatric SE. Impulse control disorders. Less efficacious. Avoid in elderly.</td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;color:var(--accent2)">MAO-B inhibitors</td>
+              <td>Selegiline, rasagiline, safinamide</td>
+              <td>Inhibit MAO-B → reduce dopamine breakdown in presynaptic terminal</td>
+              <td class="pro">Possible neuroprotection. Mild symptoms. Convenient OD dosing.</td>
+              <td class="con">Poor efficacy. Cognitive SE. Serotonin syndrome risk with SSRIs/SNRIs/tramadol.</td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;color:var(--text)">COMT inhibitors</td>
+              <td>Entacapone, opicapone, tolcapone</td>
+              <td>Block COMT → reduce peripheral levodopa breakdown → prolong half-life</td>
+              <td class="pro">Extend on time. Reduce wearing-off. Used as adjunct to levodopa.</td>
+              <td class="con">Worsen dyskinesias if levodopa not reduced. Tolcapone — hepatotoxicity (monitor LFTs).</td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;color:var(--text)">NMDA antagonist</td>
+              <td>Amantadine</td>
+              <td>Blocks NMDA glutamate receptors → reduces dyskinesias. Also mild dopaminergic effect.</td>
+              <td class="pro">Treats peak-dose dyskinesias. Useful adjunct.</td>
+              <td class="con">Confusion, hallucinations, nightmares. Livedo reticularis. Ankle oedema.</td>
+            </tr>
+            <tr>
+              <td style="font-weight:500;color:var(--text)">Anticholinergics</td>
+              <td>Trihexyphenidyl, benztropine</td>
+              <td>Block muscarinic receptors → reduce cholinergic excess in striatum</td>
+              <td class="pro">Useful for tremor, dystonia, dysautonomia.</td>
+              <td class="con">Cognitive SE (avoid in elderly). Urinary retention, dry mouth, constipation, dyskinesias.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="pearl">In a patient under 60, many neurologists start a dopamine agonist first to delay levodopa-related dyskinesias — accepting slightly higher psychiatric risk in exchange for preserving years of clean levodopa response. In older patients, levodopa is generally preferred given the cognitive risks of dopamine agonists.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">What is dyskinesia?</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px">Dyskinesia is <strong style="color:var(--text)">not a specific movement type</strong> — it is an umbrella term for any abnormal involuntary movement caused by dopaminergic therapy. It encompasses:</p>
+        <div class="grid-2">
+          <div class="cause-card"><div class="cause-title">Chorea <span class="badge badge-yellow" style="margin-left:4px">Most common</span></div><div class="cause-ex">Random, flowing movements. Appears during peak drug levels ("peak-dose dyskinesia").</div></div>
+          <div class="cause-card"><div class="cause-title">Dystonia</div><div class="cause-ex">Sustained postures. Common in off periods (early morning foot dystonia) and at peak dose.</div></div>
+          <div class="cause-card"><div class="cause-title">Tics</div><div class="cause-ex">Less common in drug-induced dyskinesia but can occur.</div></div>
+          <div class="cause-card"><div class="cause-title">Tremor <span class="badge badge-gray" style="margin-left:4px">Rare</span></div><div class="cause-ex">Occasionally a component but not the predominant form.</div></div>
+        </div>
+        <div class="divider"></div>
+        <div class="grid-2">
+          <div class="info-box">
+            <strong>Early (peak-dose) dyskinesia</strong><br>
+            Levodopa levels at peak. Managed by smaller, more frequent doses, or adding adjuncts (amantadine, COMT inhibitor).
+          </div>
+          <div class="danger-box">
+            <strong>Tardive dyskinesia</strong><br>
+            Caused by long-term dopamine receptor blockade (antipsychotics, metoclopramide). Orofacial movements classic. Can be irreversible. Opposite mechanism to levodopa-induced dyskinesia.
+          </div>
+        </div>
+        <div class="pearl">Levodopa-induced dyskinesia = pulsatile overstimulation of sensitised receptors. Tardive dyskinesia = chronic blockade causing receptor upregulation. Opposite mechanisms.</div>
+      </div>
+    </div>
+
+    <!-- ===================== MOTOR FLUCTUATIONS ===================== -->
+    <div id="page-motorfluc" class="page">
+      <div class="page-header">
+        <h2>Motor Fluctuations & DBS</h2>
+        <p>Managing on/off fluctuations as disease progresses and the therapeutic window narrows.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">On and off states</div>
+        <div class="grid-2">
+          <div class="on-box">
+            <div class="state-label">"On" state</div>
+            <div class="state-body">Levodopa is active, brain dopamine levels adequate. Motor symptoms controlled — patient can move, speak, and function. May develop dyskinesias at peak levels.</div>
+          </div>
+          <div class="off-box">
+            <div class="state-label">"Off" state</div>
+            <div class="state-body">Levodopa levels have fallen. Parkinsonism returns — bradykinesia, rigidity, tremor, freezing. Painful off-period dystonia (early morning foot cramps) is common.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Why the therapeutic window narrows</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px">Early in PD, surviving dopaminergic neurons buffer levodopa — storing it, releasing it steadily, and smoothing out peaks and troughs of oral dosing. As disease progresses and neurons are lost, this buffering disappears. The brain becomes dependent on the timing of each oral dose. The window between "too little" (off) and "too much" (dyskinesia) narrows progressively over years.</p>
+
+        <div class="card-title">Strategies to optimise motor fluctuations</div>
+        <div class="strategy-item">
+          <div class="si-num">1</div>
+          <div><div class="si-title">Increase dosing frequency, reduce dose size</div><div class="si-body">More frequent smaller doses smooth peaks and troughs. Reduces peak-dose dyskinesia while maintaining on time. Total daily dose may remain similar.</div></div>
+        </div>
+        <div class="strategy-item">
+          <div class="si-num">2</div>
+          <div><div class="si-title">Add a COMT inhibitor</div><div class="si-body">Entacapone, opicapone, or tolcapone. Extends levodopa half-life by blocking peripheral breakdown. Prolongs on time. Reduce levodopa dose when adding to avoid worsening dyskinesias.</div></div>
+        </div>
+        <div class="strategy-item">
+          <div class="si-num">3</div>
+          <div><div class="si-title">Add a MAO-B inhibitor</div><div class="si-body">Rasagiline or safinamide. Reduces central dopamine breakdown. Safinamide also has glutamate-modulating effects useful for motor fluctuations.</div></div>
+        </div>
+        <div class="strategy-item">
+          <div class="si-num">4</div>
+          <div><div class="si-title">Add amantadine for dyskinesias</div><div class="si-body">NMDA antagonist — reduces peak-dose dyskinesias without worsening parkinsonism. Particularly useful when dyskinesias are dominant rather than off time.</div></div>
+        </div>
+        <div class="strategy-item">
+          <div class="si-num">5</div>
+          <div><div class="si-title">Continuous delivery systems</div><div class="si-body">Levodopa-carbidopa intestinal gel (Duodopa) via jejunal pump, or subcutaneous infusion — provides steady-state levels, bypassing oral pharmacokinetics. Reserved for advanced disease with severe fluctuations.</div></div>
+        </div>
+        <div class="strategy-item">
+          <div class="si-num">6</div>
+          <div><div class="si-title">Dietary protein timing</div><div class="si-body">Large neutral amino acids compete with levodopa for intestinal absorption and BBB transport. Protein redistribution diet (low protein daytime, main intake evening) can smooth fluctuations.</div></div>
+        </div>
+        <div class="pearl">Goal: maximise on time without troublesome dyskinesias. A patient with mild dyskinesias but good function has a better outcome than one with extended off periods and no dyskinesias.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Deep brain stimulation (DBS)</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px">Surgical therapy for advanced PD where motor fluctuations and dyskinesias are no longer adequately controlled by medications. Does not cure PD or stop progression, but can dramatically improve quality of life and on time.</p>
+
+        <div class="card-title" style="font-size:13px;margin-bottom:8px">Targets</div>
+        <div class="dbs-g">
+          <div class="dbs-card">
+            <div class="dbs-title">Subthalamic nucleus (STN) <span class="badge badge-blue">Most common</span></div>
+            <div class="dbs-body">Most used target in PD. Reduces off time, dyskinesias, often allows levodopa dose reduction. Effective for tremor, rigidity, and bradykinesia.</div>
+          </div>
+          <div class="dbs-card">
+            <div class="dbs-title">Globus pallidus internus (GPi)</div>
+            <div class="dbs-body">Preferred when dyskinesias are dominant, or in patients with cognitive concerns where levodopa reduction is undesirable.</div>
+          </div>
+          <div class="dbs-card">
+            <div class="dbs-title">VIM thalamus</div>
+            <div class="dbs-body">Highly effective for tremor but does not address other PD features. More commonly used for essential tremor.</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="grid-2">
+          <div class="success-box">
+            <strong style="display:block;margin-bottom:4px">Responds to DBS</strong>
+            Tremor · Rigidity · Bradykinesia · Motor fluctuations · Levodopa-induced dyskinesias · On time extension
+          </div>
+          <div class="danger-box">
+            <strong style="display:block;margin-bottom:4px">Does NOT respond to DBS</strong>
+            Axial symptoms (falls, freezing) · Speech/swallowing · Autonomic dysfunction · Dementia · Non-motor symptoms
+          </div>
+        </div>
+        <div class="pearl">DBS provides the equivalent of the patient's best on state on medication, but continuously. If a patient has a poor best-on state, DBS will not improve them beyond that ceiling. Good levodopa response is the best predictor of DBS benefit.</div>
+      </div>
+    </div>
+
+    <!-- ===================== PARKINSONISM OVERVIEW ===================== -->
+    <div id="page-parkinsonism" class="page">
+      <div class="page-header">
+        <h2>Causes of Parkinsonism</h2>
+        <p>Parkinsonism is required to diagnose PD, but most people with parkinsonism do not have idiopathic PD.</p>
+      </div>
+
+      <div class="card">
+        <div class="cause-grid">
+          <div class="cause-card"><div class="cause-title">Idiopathic PD</div><div class="cause-ex">Most common. Alpha-synuclein / Lewy body pathology. Responds to levodopa.</div></div>
+          <div class="cause-card"><div class="cause-title">Drug-induced</div><div class="cause-ex">Antipsychotics, metoclopramide, prochlorperazine, valproate, calcium channel blockers. Reversible on withdrawal.</div></div>
+          <div class="cause-card"><div class="cause-title">Vascular parkinsonism</div><div class="cause-ex">Small vessel disease, strategic infarcts. Lower body predominant. Step-wise progression. Neuroimaging key.</div></div>
+          <div class="cause-card"><div class="cause-title">Structural lesions</div><div class="cause-ex">Normal pressure hydrocephalus, subdural haematoma, tumours (frontal or basal ganglia).</div></div>
+          <div class="cause-card"><div class="cause-title">Metabolic</div><div class="cause-ex">Wilson's disease (young patient — treatable), manganese toxicity, hypoparathyroidism.</div></div>
+          <div class="cause-card"><div class="cause-title">Occupational / toxic</div><div class="cause-ex">Heavy metals (manganese, mercury), pesticides (MPTP, rotenone). Occupational history essential.</div></div>
+          <div class="cause-card"><div class="cause-title">TBI / CTE</div><div class="cause-ex">Chronic traumatic encephalopathy. Consider in boxers and contact sport athletes.</div></div>
+          <div class="cause-card"><div class="cause-title">Atypical parkinsonisms</div><div class="cause-ex">PSP, CBD, MSA — degenerative, poor levodopa response, faster progression, ~7 year survival.</div></div>
+        </div>
+        <div class="pearl">Always take a drug history before diagnosing PD — dopamine-blocking drugs are a common and fully reversible cause. In a young patient, always consider Wilson's disease (treatable with copper chelation).</div>
+      </div>
+    </div>
+
+    <!-- ===================== ATYPICAL ===================== -->
+    <div id="page-atypical" class="page">
+      <div class="page-header">
+        <h2>Atypical Parkinsonisms — PSP, CBD, MSA</h2>
+        <p>Degenerative syndromes that share parkinsonism but reflect degeneration of different brain regions.</p>
+      </div>
+
+      <div class="survival-row">
+        <div class="survival-card s-good">
+          <div class="survival-num">~14 yrs</div>
+          <div class="survival-label">Typical survival after PD diagnosis</div>
+        </div>
+        <div class="survival-card s-bad">
+          <div class="survival-num">~7 yrs</div>
+          <div class="survival-label">Typical survival after atypical parkinsonism diagnosis</div>
+        </div>
+      </div>
+
+      <div class="danger-box" style="margin-bottom:16px">
+        <strong style="display:block;font-weight:600;margin-bottom:6px">Red flags for atypical parkinsonism (not PD)</strong>
+        Early autonomic dysfunction disproportionate to motor severity · Poor or absent levodopa response · Early falls (especially backward) within year 1 · Rapid progression · Vertical gaze palsy · Cerebellar signs · Alien limb phenomenon
+      </div>
+
+      <div class="card">
+        <span class="badge badge-purple" style="margin-bottom:8px;display:inline-block">Tauopathy</span>
+        <div class="card-title">Progressive supranuclear palsy (PSP)</div>
+        <div class="row"><span class="lbl">Pathology</span><span class="val">Tau — neurofibrillary tangles in brainstem, basal ganglia, cerebellum</span></div>
+        <div class="row"><span class="lbl">Region</span><span class="val">Brainstem predominant</span></div>
+        <div class="row"><span class="lbl">Key features</span><span class="val">
+          <span class="tag tag-red">Vertical gaze palsy</span>
+          <span class="tag tag-red">Early backward falls (year 1)</span>
+          <span class="tag tag-red">Oculomotor dysfunction</span>
+          <span class="tag">Bulbar signs</span>
+          <span class="tag">Axial > limb rigidity</span>
+          <span class="tag">"Surprised" facies</span>
+        </span></div>
+        <div class="imaging-box">
+          <strong>Hummingbird sign (MRI)</strong>
+          Midbrain atrophy on sagittal MRI gives the appearance of a hummingbird in flight — the atrophied midbrain forms the beak, relatively preserved pons the body. Reflects brainstem-predominant degeneration of PSP.
+        </div>
+        <div class="pearl">Vertical supranuclear gaze palsy — inability to look down voluntarily — is the defining sign. Falls within year 1, especially backward, are a strong early clue.</div>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-purple" style="margin-bottom:8px;display:inline-block">Tauopathy</span>
+        <div class="card-title">Corticobasal degeneration (CBD)</div>
+        <div class="row"><span class="lbl">Pathology</span><span class="val">Tau — frontoparietal cortex and basal ganglia</span></div>
+        <div class="row"><span class="lbl">Region</span><span class="val">Frontal and parietal lobes predominant</span></div>
+        <div class="row"><span class="lbl">Key features</span><span class="val">
+          <span class="tag tag-red">Alien limb phenomenon</span>
+          <span class="tag tag-red">Cortical sensory loss</span>
+          <span class="tag tag-red">Visuospatial deficits</span>
+          <span class="tag">Behavioural / personality changes</span>
+          <span class="tag">Asymmetric apraxia</span>
+          <span class="tag">Myoclonus</span>
+        </span></div>
+        <div class="imaging-box">
+          <strong>Alien limb phenomenon — mechanism</strong>
+          Cortical dysfunction in the frontoparietal regions disrupts integration of motor intention and sensory feedback. The limb moves involuntarily and purposelessly — reaching, grasping, interfering with voluntary actions — as if belonging to someone else. The patient is aware and cannot suppress it. Direct manifestation of cortical (not subcortical) degeneration.
+        </div>
+        <div class="pearl">Alien limb in a patient with parkinsonism should immediately raise CBD as the leading diagnosis.</div>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-green" style="margin-bottom:8px;display:inline-block">Alpha-synucleinopathy</span>
+        <div class="card-title">Multiple system atrophy (MSA)</div>
+        <div class="row"><span class="lbl">Pathology</span><span class="val">Alpha-synuclein in oligodendroglia (glial cytoplasmic inclusions) — same protein as PD but different cell type</span></div>
+        <div class="row"><span class="lbl">Region</span><span class="val">Central autonomic pathways, cerebellum, striatum</span></div>
+        <div class="row"><span class="lbl">Key features</span><span class="val">
+          <span class="tag tag-red">Severe early autonomic failure</span>
+          <span class="tag tag-red">Orthostatic hypotension</span>
+          <span class="tag tag-red">Urinary incontinence / retention</span>
+          <span class="tag">Cerebellar ataxia (MSA-C)</span>
+          <span class="tag">Parkinsonism (MSA-P)</span>
+          <span class="tag">Inspiratory stridor</span>
+        </span></div>
+        <div class="imaging-box">
+          <strong>Hot cross bun sign (MRI)</strong>
+          Cruciform T2 hyperintensity in the pons reflecting pontine atrophy — MSA's equivalent of the hummingbird sign. Reflects the cerebellar/pontine degeneration seen in MSA-C subtype.
+        </div>
+        <div class="pearl">Inspiratory stridor from vocal cord paralysis carries a poor prognosis. Severe autonomic failure early and disproportionate to motor symptoms is the defining feature of MSA.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Side-by-side comparison</div>
+        <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead><tr>
+            <th>Feature</th>
+            <th style="color:#58a6ff">PSP</th>
+            <th style="color:#bc8cff">CBD</th>
+            <th style="color:#3fb950">MSA</th>
+            <th style="color:var(--muted)">Idiopathic PD</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="lbl">Pathology</td><td>Tau</td><td>Tau</td><td>Alpha-synuclein (oligodendroglia)</td><td>Alpha-synuclein (neurons)</td></tr>
+            <tr><td class="lbl">Region</td><td>Brainstem</td><td>Frontal / parietal</td><td>Autonomic / cerebellar</td><td>Substantia nigra</td></tr>
+            <tr><td class="lbl">Resting tremor</td><td class="absent">Uncommon</td><td class="absent">Uncommon</td><td class="absent">Uncommon</td><td class="present">Characteristic</td></tr>
+            <tr><td class="lbl">Early falls</td><td class="present">Backward, year 1</td><td class="absent">Late</td><td class="absent">Late</td><td class="absent">Late</td></tr>
+            <tr><td class="lbl">Eye movement</td><td class="present">Vertical gaze palsy</td><td class="absent">Variable</td><td class="absent">Variable</td><td class="absent">Normal early</td></tr>
+            <tr><td class="lbl">Autonomic failure</td><td class="absent">Mild</td><td class="absent">Mild</td><td class="present">Severe, early</td><td class="absent">Mild-mod, late</td></tr>
+            <tr><td class="lbl">Cortical signs</td><td class="absent">Frontal only</td><td class="present">Alien limb, apraxia, cortical sensory loss</td><td class="absent">Absent</td><td class="absent">Late dementia only</td></tr>
+            <tr><td class="lbl">MRI sign</td><td class="present">Hummingbird sign</td><td>Asymmetric frontoparietal atrophy</td><td class="present">Hot cross bun sign</td><td class="absent">Normal early</td></tr>
+            <tr><td class="lbl">Levodopa response</td><td class="absent">Poor</td><td class="absent">Poor</td><td class="absent">Poor / partial</td><td class="present">Good</td></tr>
+            <tr><td class="lbl">Survival after Dx</td><td class="present">~7 years</td><td class="present">~7 years</td><td class="present">~7 years</td><td class="absent">~14 years</td></tr>
+            <tr><td class="lbl">DaTScan</td><td>Abnormal</td><td>Abnormal</td><td>Abnormal</td><td>Abnormal</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="pearl">DaTScan cannot distinguish PD from atypical parkinsonisms — all show dopaminergic loss. Poor levodopa response in a patient thought to have PD should always prompt reconsideration of an atypical syndrome.</div>
+      </div>
+    </div>
+
+    <!-- ===================== QUIZ ===================== -->
+    <div id="page-quiz" class="page">
+      <div class="page-header">
+        <h2>Quiz</h2>
+        <p>Clinical scenario questions covering the full resource. Questions are randomised each session.</p>
+      </div>
+      <div id="quiz-setup" style="max-width:520px">
+        <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r-lg);padding:28px;">
+          <div style="font-family:'Libre Baskerville',serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:6px">Configure your quiz</div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:24px">85 questions across 8 clinical categories. Choose how many you would like to attempt.</div>
+          <div style="margin-bottom:20px">
+            <label style="display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px">Quick select</label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px" id="q-count-btns">
+              <button class="q-count-btn" onclick="selectCount(10)" data-n="10">10</button>
+              <button class="q-count-btn" onclick="selectCount(15)" data-n="15">15</button>
+              <button class="q-count-btn" onclick="selectCount(20)" data-n="20">20</button>
+              <button class="q-count-btn" onclick="selectCount(30)" data-n="30">30</button>
+              <button class="q-count-btn" onclick="selectCount(50)" data-n="50">50</button>
+              <button class="q-count-btn" onclick="selectCount(85)" data-n="85">All 85</button>
+            </div>
+          </div>
+          <div style="margin-bottom:20px">
+            <label style="display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px">Or enter a custom number (1–85)</label>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input type="number" id="custom-count" min="1" max="85" placeholder="e.g. 25"
+                style="width:110px;padding:8px 12px;border:1px solid var(--border2);border-radius:var(--r);font-size:14px;font-family:'Source Sans 3',sans-serif;color:var(--text);background:var(--bg3);outline:none;"
+                oninput="onCustomInput()" />
+              <span style="font-size:12px;color:var(--muted)">questions</span>
+            </div>
+          </div>
+          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:20px;font-size:13px;color:var(--muted)">
+            Selected: <strong id="selected-count-label" style="color:var(--accent)">none yet</strong> — questions drawn randomly and shuffled each session.
+          </div>
+          <button class="btn btn-primary" id="start-quiz-btn" onclick="startQuizWithCount()" disabled style="width:100%;padding:11px;font-size:14px;opacity:0.45;cursor:not-allowed">
+            Start quiz
+          </button>
+        </div>
+      </div>
+      <div class="quiz-container" id="quiz-container" style="display:none"></div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ===================== QUIZ DATA =====================
+const QUIZ_BANK = [
+  // --- PHENOMENOLOGY ---
+  { cat: "Phenomenology", q: "Which hyperkinetic movement disorder is characterised by regular, rhythmic oscillations?", opts: ["Chorea","Myoclonus","Tremor","Tics"], a: 2, exp: "Tremor is the only truly rhythmic hyperkinetic movement — it oscillates like a metronome. All other hyperkinetic disorders are arrhythmic." },
+  { cat: "Phenomenology", q: "A patient involuntarily incorporates a choreic movement of their arm into a hair-adjustment gesture to disguise it. What is this behaviour called?", opts: ["Geste antagoniste","Parakinesia","Motor impersistence","Premonitory urge"], a: 1, exp: "Parakinesia is when a patient incorporates an involuntary choreic movement into a purposeful gesture to camouflage it. It is characteristic of chorea." },
+  { cat: "Phenomenology", q: "Which hyperkinetic movement can be VOLUNTARILY SUPPRESSED, at the cost of a building uncomfortable sensation?", opts: ["Myoclonus","Dystonia","Chorea","Tics"], a: 3, exp: "Tics can be voluntarily suppressed temporarily. The suppression builds a premonitory urge — an uncomfortable sensation relieved by performing the tic. Myoclonus cannot be suppressed at all." },
+  { cat: "Phenomenology", q: "A patient with liver failure develops brief lapses in posture of their outstretched hands — they 'flap' down and recover. What type of movement is this?", opts: ["Positive myoclonus","Negative myoclonus (asterixis)","Chorea","Dystonia"], a: 1, exp: "Asterixis is negative myoclonus — sudden brief cessation of sustained muscle activity. It is not a jerk but a drop, and is a hallmark of metabolic encephalopathy (hepatic, renal, respiratory failure)." },
+  { cat: "Phenomenology", q: "Which ONE feature is UNIQUE to dystonia among all hyperkinetic movement disorders?", opts: ["Rhythmicity","Sensory trick (geste antagoniste)","Suppressibility","Premonitory urge"], a: 1, exp: "The geste antagoniste (sensory trick) — a tactile or proprioceptive input that temporarily relieves the dystonic movement — is unique to dystonia. No other hyperkinetic disorder responds this way." },
+  { cat: "Phenomenology", q: "On examination you cannot maintain tongue protrusion for more than 2 seconds. Which condition does this finding (motor impersistence) characterise?", opts: ["Tics","Tremor","Chorea","Dystonia"], a: 2, exp: "Motor impersistence — inability to sustain a voluntary motor act — is a hallmark of chorea. The milkmaid's grip (fluctuating hand grip) is another test of motor impersistence." },
+  { cat: "Phenomenology", q: "Which hyperkinetic movement is too fast to suppress and can represent EITHER muscle firing OR sudden muscle silence?", opts: ["Tics","Chorea","Tremor","Myoclonus"], a: 3, exp: "Myoclonus is lightning-fast (too brief to suppress) and comes in two forms: positive myoclonus (muscle jerk/activation) and negative myoclonus (asterixis — sudden muscle silence causing a postural lapse)." },
+  { cat: "Phenomenology", q: "A patient has uncomfortable 'building pressure' in their shoulder before a sudden shrug, which they can briefly hold off. What is the 'pressure' sensation called?", opts: ["Geste antagoniste","Motor impersistence","Premonitory urge","Parakinesia"], a: 2, exp: "The premonitory urge is an uncomfortable sensation that builds before a tic and is relieved by performing it. It is the defining experiential feature of tics and distinguishes them from other hyperkinetic movements." },
+  { cat: "Phenomenology", q: "You are asked to compare tremor and spasticity. Which statement is correct?", opts: ["Both are velocity-dependent","Tremor is velocity-dependent; spasticity is not","Rigidity is velocity-dependent; tremor is not","Tremor is not velocity-dependent; spasticity is"], a: 3, exp: "Tremor is not velocity-dependent — it is an oscillation unrelated to passive movement speed. Spasticity IS velocity-dependent (resistance increases with faster passive movement — clasp-knife). Rigidity is also NOT velocity-dependent, which is how it differs from spasticity." },
+  { cat: "Phenomenology", q: "Which of the following best distinguishes rigidity from spasticity on bedside examination?", opts: ["Rigidity affects legs; spasticity affects arms","Rigidity is velocity-independent; spasticity is velocity-dependent","Rigidity causes clonus; spasticity does not","Both are identical in clinical presentation"], a: 1, exp: "The key distinction: rigidity is present throughout the range of passive movement regardless of speed (velocity-independent). Spasticity is velocity-dependent — resistance increases with faster movement and may suddenly release (clasp-knife). They reflect different pathological mechanisms." },
+
+  // --- TREMOR ---
+  { cat: "Tremor", q: "A 45-year-old has bilateral hand tremor that appears immediately when holding arms outstretched, has been present for 10 years, and improves with a small amount of alcohol. What is the most likely diagnosis?", opts: ["Parkinson's disease","Essential tremor","Cerebellar tremor","Enhanced physiologic tremor"], a: 1, exp: "Immediate postural/kinetic tremor, bilateral and symmetric, long-standing, with alcohol responsiveness is classic essential tremor — the most common movement disorder overall." },
+  { cat: "Tremor", q: "You observe a tremor that is absent at rest and during most of the arm movement, but markedly worsens as the finger approaches the target on finger-to-nose testing. What is this and where does it localise?", opts: ["Kinetic tremor — basal ganglia","Intention tremor — cerebellum","Postural tremor — essential tremor","Re-emergent tremor — substantia nigra"], a: 1, exp: "Intention tremor worsens specifically near the target (terminal dysmetria) and is absent at rest. This is a cerebellar sign, reflecting failure of feedforward error correction as the limb decelerates." },
+  { cat: "Tremor", q: "After raising their arms to a postural hold, a PD patient's tremor disappears briefly then reappears after several seconds. What is this pattern?", opts: ["Essential tremor","Re-emergent tremor","Orthostatic tremor","Kinetic tremor"], a: 1, exp: "Re-emergent tremor has a latency — it disappears on posture hold then re-emerges after several seconds. This is characteristic of Parkinson's disease and differentiates it from essential tremor (which appears immediately on posture hold)." },
+  { cat: "Tremor", q: "A patient presents with tremor. DaTScan is NORMAL. Which diagnoses become most likely?", opts: ["Parkinson's disease","PSP or MSA","Essential tremor or drug-induced parkinsonism","Corticobasal degeneration"], a: 2, exp: "A normal DaTScan means dopaminergic neurons are intact — ruling out degenerative parkinsonisms (PD, PSP, CBD, MSA). Essential tremor and drug-induced parkinsonism (dopamine-blocking drugs) both have normal DaTScans." },
+  { cat: "Tremor", q: "Which simple bedside technique amplifies fine postural tremor that is barely visible to the naked eye?", opts: ["Rapid repetitive wrist flexion","Place a sheet of paper on dorsum of the outstretched hand","Ask patient to close eyes","Apply vibration to the forearm"], a: 1, exp: "A sheet of paper placed on the dorsum of the outstretched hand amplifies even very fine tremors visually. The paper magnifies small oscillations that would otherwise be invisible." },
+  { cat: "Tremor", q: "Pill-rolling tremor is described as operating in multiple joints in multiple planes simultaneously. At what frequency does a Parkinsonian resting tremor typically oscillate?", opts: ["1–2 Hz","4–6 Hz","10–12 Hz","15–20 Hz"], a: 1, exp: "Parkinsonian resting tremor typically oscillates at 4–6 Hz. Essential tremor is faster (4–12 Hz). The pill-rolling quality — thumb rubbing against index and middle finger — reflects the multi-joint, multi-plane nature of the tremor." },
+  { cat: "Tremor", q: "Enhanced physiologic tremor differs from pathological tremor in which key way?", opts: ["It affects the legs more than the arms","It is not persistent and resolves when the trigger is removed","It is always unilateral","It is associated with cogwheel rigidity"], a: 1, exp: "Enhanced physiologic tremor is caused by adrenergic activation (anxiety, caffeine, thyroid disease, being in clinic). It is not persistent and not progressive — it resolves when the trigger is removed. This distinguishes it from essential tremor and Parkinsonian tremor." },
+  { cat: "Tremor", q: "A patient draws an Archimedean spiral that is jagged and irregular rather than smooth. What does this suggest?", opts: ["Parkinson's disease","Essential tremor","Cerebellar ataxia","Dystonia"], a: 1, exp: "The Archimedean spiral drawing test is used to assess essential tremor. A normal spiral is smooth. Essential tremor produces irregular, jagged oscillations visible on paper — a simple, reproducible bedside and clinic assessment tool." },
+
+  // --- EXAMINATION ---
+  { cat: "Examination", q: "You are testing wrist rigidity and find nothing. You ask the patient to tap their other hand on their thigh. The rigidity becomes apparent. What is the mechanism of this activation manoeuvre?", opts: ["It increases local muscle spindle sensitivity","It increases basal ganglia drive bilaterally via contralateral overflow","It activates the corticospinal tract unilaterally","It reduces cerebellar inhibition of the examined limb"], a: 1, exp: "The activation manoeuvre (contralateral repetitive movement) increases basal ganglia output bilaterally via overflow, unmasking subtle rigidity in the tested limb that was absent at rest. It is the most sensitive technique for detecting early Parkinsonian rigidity." },
+  { cat: "Examination", q: "What distinguishes cogwheel rigidity from lead-pipe rigidity?", opts: ["Cogwheel is velocity-dependent; lead-pipe is not","Cogwheel is smooth; lead-pipe is interrupted","Cogwheel has a ratchety quality caused by superimposed tremor; lead-pipe is smooth throughout","Lead-pipe is more common in PD; cogwheel in atypical parkinsonisms"], a: 2, exp: "Cogwheel rigidity is lead-pipe rigidity interrupted by a ratchety tremor, giving a 'cog' sensation on passive movement. It is not a separate type — it is rigidity with tremor superimposed. Both are velocity-independent." },
+  { cat: "Examination", q: "You observe a patient tapping their index finger to thumb. Over 15 repetitions, the movements become progressively smaller and slower. What is this finding called and what does it indicate?", opts: ["Fatigue — normal in elderly","Bradykinesia with decrement — hallmark of Parkinsonism","Dysmetria — cerebellar sign","Dysdiadochokinesia — cerebellar sign"], a: 1, exp: "Bradykinesia with decrement — progressive reduction in amplitude and speed — is the hallmark of Parkinsonism. Pure slowness without decrement is less specific. The decrement reflects impaired basal ganglia motor programme scaling." },
+  { cat: "Examination", q: "On gait observation, a patient turns using multiple small steps with the trunk and head rotating as a unit. What is this pattern?", opts: ["Tandem gait — cerebellar ataxia","Festination — advanced Parkinsonism","En bloc turning — Parkinsonism","Antalgic gait — pain"], a: 2, exp: "En bloc turning — turning the body as a unit with multiple small steps rather than pivoting smoothly — is characteristic of Parkinsonism. It reflects axial rigidity and impaired postural reflexes." },
+  { cat: "Examination", q: "A pull test shows the patient takes 5 steps backward before stopping. What does this indicate and what safety precaution is essential?", opts: ["Normal — no precautions needed","Impaired postural reflexes — always warn patient and be positioned to catch them","Spasticity — test both legs","Cerebellar ataxia — repeat with eyes closed"], a: 1, exp: "3 or more backward steps indicates impaired postural reflexes — a cardinal PD feature and major fall risk. Always warn the patient and stand directly behind them ready to catch — some patients have no corrective response at all." },
+  { cat: "Examination", q: "During finger-to-nose testing, what important positioning error makes it harder to detect distal intention tremor?", opts: ["Sitting too close so the patient reaches too short a distance","Testing too fast","Testing with eyes closed","Testing the dominant hand last"], a: 0, exp: "If you sit too close, the patient's reach is too short and distal intention tremor (which worsens near the target) is missed. You should sit back so the patient must fully extend their arm to reach your finger." },
+  { cat: "Examination", q: "Which gait abnormality is described as an accelerating, shuffling forward pattern where the patient's steps get smaller and faster?", opts: ["Festination","En bloc turning","High steppage","Tandem gait failure"], a: 0, exp: "Festination is a Parkinsonian gait phenomenon where steps become progressively smaller and faster, as if the patient is chasing their own centre of gravity. It can lead to falls if the patient cannot stop." },
+  { cat: "Examination", q: "Tandem gait testing (heel-to-toe walking in a straight line) is particularly sensitive for detecting which type of problem?", opts: ["Parkinsonian rigidity","Cerebellar midline ataxia and balance deficits","Lower motor neuron weakness","Sensory loss in the feet"], a: 1, exp: "Tandem gait sensitively exposes cerebellar midline (vermis) ataxia and balance deficits. A patient who walks normally can often still fail tandem gait if they have subtle cerebellar or vestibular dysfunction." },
+  { cat: "Examination", q: "Distraction (asking the patient to count backwards) during resting tremor assessment is useful because:", opts: ["It increases the frequency of the tremor","It reduces voluntary suppression of the tremor, unmasking subtle tremor","It activates the corticospinal tract","It tests for motor impersistence"], a: 1, exp: "A patient may voluntarily suppress a mild resting tremor during the examination. Cognitive distraction (counting backwards) occupies the voluntary suppression mechanism, allowing the tremor to emerge. Clinically important for detecting subtle early PD." },
+
+  // --- DIAGNOSIS ---
+  { cat: "Diagnosis", q: "Bradykinesia is mandatory to diagnose parkinsonism. Which additional finding is ALSO required?", opts: ["Resting tremor alone is sufficient","At least one of: rigidity OR resting tremor","Postural instability must be present","DaTScan must be abnormal"], a: 1, exp: "Parkinsonism requires bradykinesia PLUS at least one of rigidity or resting tremor. Postural instability is a later feature and is not required for diagnosis. DaTScan is an investigation, not a diagnostic criterion." },
+  { cat: "Diagnosis", q: "Which single finding, if present, most strongly supports idiopathic Parkinson's disease over atypical parkinsonism?", opts: ["Bilateral symmetric onset","Good sustained response to levodopa","Early falls","Abnormal DaTScan"], a: 1, exp: "A good, maintained response to levodopa is the strongest clinical evidence for idiopathic PD. Atypical parkinsonisms (PSP, CBD, MSA) typically have poor or absent levodopa responses. DaTScan is abnormal in all of them — it does not distinguish PD from atypicals." },
+  { cat: "Diagnosis", q: "A patient has parkinsonism and has been on metoclopramide for 2 years for nausea. Before diagnosing PD, what should you do first?", opts: ["Order a DaTScan","Perform a brain MRI","Stop the metoclopramide and reassess in 3–6 months","Start levodopa immediately"], a: 2, exp: "Metoclopramide is a dopamine D2 blocker and a common, reversible cause of drug-induced parkinsonism. Before diagnosing PD, always take a complete drug history and trial withdrawal of any dopamine-blocking drug. DaTScan would be normal in drug-induced parkinsonism." },
+  { cat: "Diagnosis", q: "A 28-year-old presents with parkinsonism, dysarthria, and liver disease. What reversible cause must be excluded urgently?", opts: ["Drug-induced parkinsonism","Wilson's disease","Huntington's disease","MSA"], a: 1, exp: "Wilson's disease (copper accumulation) is a treatable cause of parkinsonism in young patients. It can present with parkinsonism, tremor, dysarthria, behavioural changes, and hepatic disease. It must always be excluded in parkinsonism onset under 40 — serum ceruloplasmin, urine copper, slit-lamp for Kayser-Fleischer rings." },
+  { cat: "Diagnosis", q: "PD diagnosis is described as 'clinical and supported over time'. Which investigation confirms the diagnosis of PD?", opts: ["DaTScan","Brain MRI","CSF alpha-synuclein","None — PD remains a clinical diagnosis"], a: 3, exp: "PD remains a clinical diagnosis. No investigation confirms it. DaTScan confirms dopaminergic neuronal loss but cannot distinguish PD from atypical parkinsonisms. The diagnosis is supported by clinical features, progression, and response to levodopa over time." },
+  { cat: "Diagnosis", q: "Which prodromal feature is considered one of the strongest early markers of Parkinson's disease, with a high conversion rate to synucleinopathy over 10–15 years?", opts: ["Constipation","REM sleep behaviour disorder","Depression","Hyposmia"], a: 1, exp: "REM sleep behaviour disorder (RBD) — acting out dreams by punching, kicking, or vocalising during sleep — is one of the most specific prodromal markers for synucleinopathies. Most patients with isolated RBD will develop PD, DLB, or MSA within 10–15 years." },
+  { cat: "Diagnosis", q: "A patient has parkinsonism but NO rest tremor, NO hyposmia, NO constipation, and did not respond to levodopa. Falls occurred in year 1. What is the most likely diagnosis?", opts: ["Idiopathic PD","Essential tremor","Progressive supranuclear palsy (PSP)","Drug-induced parkinsonism"], a: 2, exp: "Early falls (especially backward in year 1), absent rest tremor, absent nonmotor PD features (hyposmia, constipation), and absent levodopa response all point strongly against idiopathic PD and toward PSP." },
+  { cat: "Diagnosis", q: "What percentage of dopaminergic neurons are estimated to have already been lost by the time motor symptoms appear and PD is diagnosed?", opts: ["10–20%","20–30%","50–70%","80–90%"], a: 2, exp: "By the time the classic motor triad appears (tremor, rigidity, bradykinesia), approximately 50–70% of dopaminergic neurons in the substantia nigra pars compacta are already lost. This explains why neuroprotection strategies must ideally target the prodromal phase." },
+
+  // --- TREATMENT ---
+  { cat: "Treatment", q: "Levodopa is safe and effective but does NOT cause disease progression. What is its main long-term complication?", opts: ["Renal toxicity","Motor fluctuations and dyskinesias","Hepatotoxicity","Serotonin syndrome"], a: 1, exp: "Levodopa does not accelerate PD progression. Its main long-term complication is motor fluctuations (wearing-off, on-off) and dyskinesias, arising from pulsatile receptor stimulation over years as surviving neurons decrease." },
+  { cat: "Treatment", q: "Why are dopamine agonists sometimes preferred over levodopa as initial therapy in younger patients?", opts: ["They are more effective than levodopa","They reduce dyskinesias compared to levodopa initiation, delaying their onset","They have no psychiatric side-effects","They do not require titration"], a: 1, exp: "In younger patients, dopamine agonists are sometimes started first to delay levodopa exposure, deferring the development of levodopa-induced dyskinesias. The tradeoff is higher psychiatric side-effects (hallucinations, impulse control disorders) — acceptable in younger, cognitively intact patients." },
+  { cat: "Treatment", q: "A patient on an MAO-B inhibitor is about to start an SSRI for depression. What important drug interaction must be discussed?", opts: ["Hypertensive crisis","Serotonin syndrome","Neuroleptic malignant syndrome","QT prolongation"], a: 1, exp: "MAO-B inhibitors (selegiline, rasagiline, safinamide) combined with serotonergic drugs (SSRIs, SNRIs, TCAs, tramadol) can cause serotonin syndrome — potentially life-threatening. Always check for serotonergic co-medications before prescribing MAO-B inhibitors." },
+  { cat: "Treatment", q: "COMT inhibitors (entacapone, tolcapone) are always used as adjuncts to levodopa. Why?", opts: ["They are too toxic to use alone","They work by extending levodopa's duration of action — they have no effect without levodopa","They require levodopa for activation","They are only active when combined with carbidopa"], a: 1, exp: "COMT inhibitors block the peripheral breakdown of levodopa by COMT enzyme, extending its half-life and duration of action. They have no independent antiparkinsonian effect — they work by preserving levodopa that has already been given." },
+  { cat: "Treatment", q: "Amantadine is particularly useful in PD for which specific indication?", opts: ["Initial monotherapy in young patients","Treating peak-dose dyskinesias","Replacing levodopa when it causes nausea","First-line for depression in PD"], a: 1, exp: "Amantadine is an NMDA glutamate antagonist used primarily to reduce peak-dose dyskinesias in PD, without worsening the parkinsonism itself. It also has mild dopaminergic effects. It can cause confusion, hallucinations, and nightmares — use with caution in elderly." },
+  { cat: "Treatment", q: "Which drug class should be used with extreme caution or avoided in elderly PD patients with cognitive impairment?", opts: ["Levodopa","COMT inhibitors","Dopamine agonists","MAO-B inhibitors"], a: 2, exp: "Dopamine agonists cause significantly more cognitive and psychiatric side-effects (hallucinations, confusion, impulse control disorders) than levodopa. They should be avoided or used with great caution in elderly patients and those with cognitive impairment." },
+  { cat: "Treatment", q: "Tardive dyskinesia is caused by long-term exposure to dopamine receptor blockers. How does its mechanism differ from levodopa-induced dyskinesia?", opts: ["They have identical mechanisms","Tardive = chronic receptor blockade and upregulation; levodopa-induced = pulsatile overstimulation of sensitised receptors","Tardive affects lower limbs; levodopa-induced affects upper limbs","Tardive is reversible; levodopa-induced is permanent"], a: 1, exp: "Opposite mechanisms: levodopa-induced dyskinesia occurs because of pulsatile overstimulation of sensitised dopamine receptors (too much stimulation). Tardive dyskinesia occurs because receptors have been chronically blocked and upregulate (too little stimulation leading to supersensitivity)." },
+  { cat: "Treatment", q: "A patient has been started on tolcapone (a COMT inhibitor). What specific monitoring is required that is NOT needed for entacapone?", opts: ["Cardiac monitoring (QTc)","Liver function tests (hepatotoxicity)","Renal function tests","Full blood count"], a: 1, exp: "Tolcapone has been associated with potentially fatal hepatotoxicity and requires regular liver function test monitoring. Entacapone does not carry this risk. Tolcapone may be more effective (central + peripheral COMT inhibition) but the hepatotoxicity risk limits its use." },
+  { cat: "Treatment", q: "Dyskinesia is not a single movement type. Which movement phenomenology is the MOST COMMON form of levodopa-induced dyskinesia?", opts: ["Tremor","Dystonia","Chorea","Tics"], a: 2, exp: "Chorea is the most common form of levodopa-induced dyskinesia — random, flowing, dance-like movements appearing at peak levodopa levels ('peak-dose dyskinesia'). Dystonia also occurs but more typically in off periods." },
+
+  // --- MOTOR FLUCTUATIONS ---
+  { cat: "Motor Fluctuations", q: "A PD patient describes their medications wearing off before the next dose, resulting in return of tremor and stiffness. What is this phenomenon called?", opts: ["Peak-dose dyskinesia","Wearing-off (end-of-dose deterioration)","On-off phenomenon","Freezing of gait"], a: 1, exp: "Wearing-off (end-of-dose deterioration) occurs when the duration of levodopa's effect shortens with disease progression. The patient notices parkinsonism returning predictably before the next dose. It is managed by increasing dosing frequency, adding COMT inhibitors, or adding MAO-B inhibitors." },
+  { cat: "Motor Fluctuations", q: "Why does the therapeutic window of levodopa narrow over time in PD?", opts: ["Levodopa becomes absorbed less efficiently over time","Surviving neurons that buffer levodopa are progressively lost, removing the pharmacological cushion","Dopamine receptors downregulate with long-term exposure","Levodopa is metabolised faster by the liver over time"], a: 1, exp: "Early in PD, surviving dopaminergic neurons buffer levodopa by storing and releasing it steadily. As they are lost with disease progression, the brain depends entirely on oral dosing timing. The window between 'too little' (off) and 'too much' (dyskinesia) narrows progressively." },
+  { cat: "Motor Fluctuations", q: "A PD patient has severe motor fluctuations despite optimised oral therapy. Which advanced delivery system bypasses oral pharmacokinetics by providing continuous levodopa delivery?", opts: ["Modified-release levodopa capsules","Levodopa-carbidopa intestinal gel (Duodopa) via jejunal pump","Transdermal levodopa patch","Intranasal levodopa spray"], a: 1, exp: "Levodopa-carbidopa intestinal gel (Duodopa), delivered via a jejunal pump, provides continuous steady-state levodopa levels bypassing the oral route entirely. This dramatically reduces motor fluctuations in advanced disease. Subcutaneous levodopa infusion is another option." },
+  { cat: "Motor Fluctuations", q: "A patient asks why smaller, more frequent levodopa doses help reduce dyskinesias. What is the mechanism?", opts: ["Smaller doses are absorbed more efficiently","Reducing dose size smooths peak levodopa levels, reducing pulsatile receptor stimulation that drives dyskinesias","Smaller doses have fewer peripheral side-effects","Frequent dosing allows the liver to metabolise levodopa more effectively"], a: 1, exp: "Peak-dose dyskinesias arise when levodopa levels are at their highest, causing excessive pulsatile dopamine receptor stimulation. Reducing individual dose sizes and dosing more frequently smooths the pharmacokinetic curve, reducing peak levels while maintaining adequate trough levels." },
+  { cat: "Motor Fluctuations", q: "How does dietary protein intake affect levodopa absorption and what dietary strategy can help?", opts: ["Protein enhances levodopa absorption","Large neutral amino acids compete with levodopa for intestinal and BBB transport — protein redistribution diet (low protein daytime) helps","Protein has no effect on levodopa","High carbohydrate intake reduces levodopa absorption"], a: 1, exp: "Levodopa competes with large neutral amino acids for the same intestinal absorption transporter and the same BBB transport mechanism. A protein redistribution diet — lower protein during the day when motor performance matters, main protein intake in the evening — can smooth fluctuations in some patients." },
+
+  // --- DBS ---
+  { cat: "DBS", q: "DBS provides the patient's 'best on state on medication, but continuously'. What does this mean for patient selection?", opts: ["Any PD patient benefits from DBS","Patients with a poor best-on state on medication will have limited DBS benefit","Patients with severe dementia are good candidates","DBS works best in patients who have never taken levodopa"], a: 1, exp: "DBS essentially delivers continuous stimulation equivalent to the patient's best response to medication. If the best-on state is poor (limited levodopa response), DBS cannot improve beyond that ceiling. Good levodopa response is therefore the strongest predictor of DBS benefit." },
+  { cat: "DBS", q: "Which DBS target is most commonly used in PD and what is the main advantage of GPi over STN stimulation?", opts: ["VIM is most common; GPi reduces tremor better","STN is most common; GPi is preferred when dyskinesias dominate or levodopa reduction is undesirable","GPi is most common; STN is used only for tremor","VIM is preferred for motor fluctuations"], a: 1, exp: "STN (subthalamic nucleus) is the most commonly used DBS target in PD and often allows levodopa dose reduction. GPi (globus pallidus internus) DBS is preferred when dyskinesias are the dominant problem, or in patients where reducing levodopa (as required post-STN DBS) would cause cognitive or psychiatric problems." },
+  { cat: "DBS", q: "Which PD symptoms do NOT respond to DBS regardless of target?", opts: ["Tremor and rigidity","Bradykinesia and dyskinesias","Falls, freezing, autonomic dysfunction, dementia","Motor fluctuations and on time"], a: 2, exp: "DBS does not improve axial symptoms (falls, freezing of gait), speech and swallowing problems, autonomic dysfunction, or dementia. These features are largely dopamine-resistant and reflect non-nigral pathology. Patients and families must be counselled that DBS will not help these aspects of their disease." },
+  { cat: "DBS", q: "Why are patients with atypical parkinsonism (PSP, CBD, MSA) generally NOT good candidates for DBS?", opts: ["They are too elderly","They have poor or absent levodopa response — DBS cannot exceed the ceiling of levodopa's best effect","DBS worsens autonomic dysfunction","Their brain anatomy is too variable"], a: 1, exp: "DBS benefit is predicted by levodopa response. Atypical parkinsonisms have poor or absent levodopa responses, meaning there is no 'ceiling' to replicate continuously. DBS will not benefit patients whose symptoms are not levodopa-responsive." },
+
+  // --- ATYPICAL PARKINSONISMS ---
+  { cat: "Atypical Parkinsonisms", q: "PSP and CBD are both tauopathies. Which protein accumulates abnormally in MSA?", opts: ["Tau","Alpha-synuclein in oligodendroglia","TDP-43","FUS protein"], a: 1, exp: "MSA is an alpha-synucleinopathy, like PD — but in MSA, alpha-synuclein accumulates in oligodendroglia (glial cytoplasmic inclusions), not in neurons as in PD. This different cell-type involvement explains the distinct clinical phenotype despite the same protein." },
+  { cat: "Atypical Parkinsonisms", q: "What is the 'hummingbird sign' seen on MRI in PSP?", opts: ["Asymmetric frontoparietal atrophy on coronal imaging","Midbrain atrophy on sagittal MRI resembling a hummingbird in flight","Cruciform T2 signal in the pons","Bilateral putaminal hypointensity"], a: 1, exp: "The hummingbird sign on sagittal MRI reflects midbrain atrophy in PSP — the atrophied midbrain forms the beak of the hummingbird and the relatively preserved pons forms the body. It is a recognised radiological marker of PSP's brainstem-predominant degeneration." },
+  { cat: "Atypical Parkinsonisms", q: "What is the 'hot cross bun' sign on MRI and in which condition is it seen?", opts: ["Midbrain atrophy — PSP","Cruciform T2 hyperintensity in the pons reflecting pontine atrophy — MSA","Bilateral basal ganglia signal change — Wilson's disease","Asymmetric cortical atrophy — CBD"], a: 1, exp: "The hot cross bun sign is a cruciform T2 hyperintensity in the pons reflecting degeneration of transverse pontocerebellar fibres and pontine raphe. It is characteristic of MSA (particularly MSA-C) and is the pontine equivalent of the hummingbird sign in PSP." },
+  { cat: "Atypical Parkinsonisms", q: "A patient with parkinsonism is unable to look downward voluntarily but can look down when following a slowly moving target. What is this finding called and what does it indicate?", opts: ["Nystagmus — cerebellar disease","Vertical supranuclear gaze palsy — PSP","Ocular flutter — brainstem disease","One-and-a-half syndrome — pontine lesion"], a: 1, exp: "Vertical supranuclear gaze palsy — inability to initiate downward gaze voluntarily (supranuclear) but preserved with reflex eye movements (the vestibulo-ocular reflex bypasses the supranuclear control) — is the defining clinical sign of PSP." },
+  { cat: "Atypical Parkinsonisms", q: "A patient with parkinsonism has a hand that grasps objects and moves purposelessly against the patient's will. The patient is aware and cannot stop it. What is this?", opts: ["Dystonia from PD","Alien limb phenomenon — CBD","Hemiballismus — subthalamic nucleus lesion","Asterixis — metabolic encephalopathy"], a: 1, exp: "Alien limb phenomenon — the hand acts involuntarily and purposelessly as if it has a mind of its own, despite the patient's awareness — is caused by cortical dysfunction in the frontoparietal regions. It is a hallmark of CBD and results from disrupted integration of motor intention and sensory feedback." },
+  { cat: "Atypical Parkinsonisms", q: "Typical survival after diagnosis of an atypical parkinsonism (PSP, CBD, MSA) compared to idiopathic PD is:", opts: ["Similar (~14 years for both)","Shorter for atypicals (~7 years vs ~14 years for PD)","Longer for atypicals (~20 years)","Identical if treated with levodopa"], a: 1, exp: "Typical survival after diagnosis of an atypical parkinsonism is approximately 7 years, roughly half the ~14 years expected after PD diagnosis. Atypicals progress faster, respond poorly to dopaminergic therapy, and involve more widespread neurodegeneration." },
+  { cat: "Atypical Parkinsonisms", q: "MSA is characterised by early, severe autonomic failure. Which autonomic symptom in a male patient with parkinsonism should specifically raise suspicion of MSA over PD?", opts: ["Mild constipation","Daytime sleepiness","Erectile dysfunction disproportionate to motor symptom severity","Reduced sense of smell"], a: 2, exp: "Severe early autonomic failure disproportionate to motor symptom severity is the hallmark of MSA. In men, erectile dysfunction occurring early and prominently — sometimes before motor symptoms — is a particularly suggestive feature. Orthostatic hypotension and urinary incontinence/retention are also characteristic." },
+  { cat: "Atypical Parkinsonisms", q: "Which of the following correctly differentiates PSP from idiopathic PD?", opts: ["PSP has a better levodopa response","PSP causes early backward falls within year 1; PD preserves postural stability for years","PD causes vertical gaze palsy; PSP does not","PSP has symmetric onset; PD is asymmetric"], a: 1, exp: "Early backward falls within the first year of diagnosis strongly suggests PSP rather than PD. Idiopathic PD typically preserves postural stability for many years. PSP also has vertical (downward) gaze palsy and poor levodopa response — features not seen in typical PD." },
+  { cat: "Atypical Parkinsonisms", q: "Why can DaTScan not distinguish between PD, PSP, CBD, and MSA?", opts: ["DaTScan images dopamine receptors which are preserved in all conditions","All four conditions cause dopaminergic neurodegeneration — DaTScan only shows that neurons are lost, not why","DaTScan has poor sensitivity in all these conditions","DaTScan only detects cortical, not subcortical, pathology"], a: 1, exp: "DaTScan images the dopamine transporter (DAT) on presynaptic nigrostriatal terminals. All four degenerative parkinsonisms destroy these neurons, producing abnormal scans in all. DaTScan cannot determine the underlying pathology or distribution of degeneration — that requires clinical assessment." },
+
+  // --- CLINICAL CASE INTEGRATION ---
+  { cat: "Clinical Integration", q: "57-year-old man with hypertension and hypothyroidism presents with slowly progressive right hand REST tremor and mild bradykinesia on the left. Bradykinesia points AWAY from which diagnoses?", opts: ["Parkinson's disease and vascular parkinsonism","Essential tremor and drug-induced tremor","PSP and MSA","CBD and DLB"], a: 1, exp: "Bradykinesia is not a feature of essential tremor or drug-induced tremor alone. Its presence points toward a basal ganglia process. However, in this patient with cardiovascular risk factors (hypertension), vascular parkinsonism (post-stroke) must also be considered before concluding PD." },
+  { cat: "Clinical Integration", q: "A patient with suspected PD is started on levodopa with no improvement after adequate dosing. What is the significance of this finding?", opts: ["It confirms PD — some patients are non-responders","It should prompt reconsideration — absent levodopa response is the strongest red flag against idiopathic PD","It means the dose needs to be doubled","It suggests concurrent ET masking the PD response"], a: 1, exp: "Absent levodopa response is the strongest red flag against idiopathic PD. PD is defined in part by its levodopa responsiveness. A patient who fails to respond to adequate levodopa doses most likely has an atypical parkinsonism or secondary parkinsonism rather than idiopathic PD." },
+  { cat: "Clinical Integration", q: "A patient has wide-based gait, ataxia on tandem walking, intention tremor on finger-to-nose, and NO resting tremor. Where does this localise?", opts: ["Basal ganglia — Parkinson's disease","Cerebellum","Upper motor neuron — spastic gait","Peripheral nerve — sensory ataxia"], a: 1, exp: "Wide-based gait, tandem gait failure, and intention tremor (absent at rest, worsening near target) localise to the cerebellum. PD would show resting tremor, shuffling gait, and rigidity. Sensory ataxia would worsen markedly with eyes closed (positive Romberg)." },
+  { cat: "Clinical Integration", q: "An elderly patient on haloperidol for psychosis develops bilateral rigidity and bradykinesia. DaTScan is normal. What is the most likely diagnosis?", opts: ["Idiopathic PD precipitated by haloperidol stress","Drug-induced parkinsonism from haloperidol","PSP — confirmed by normal DaTScan","MSA — confirmed by normal DaTScan"], a: 1, exp: "Haloperidol is a D2 dopamine receptor blocker that commonly causes drug-induced parkinsonism. A normal DaTScan confirms that dopaminergic neurons are intact (the receptors are simply blocked by the drug). Drug-induced parkinsonism is reversible on withdrawal of the offending agent." },
+  { cat: "Clinical Integration", q: "A 65-year-old woman presents with parkinsonism, severe orthostatic hypotension causing syncope, urinary retention, and mild cerebellar ataxia. Levodopa gives only partial response. What is the most likely diagnosis?", opts: ["Idiopathic PD with dysautonomia","Multiple system atrophy (MSA)","PSP","Vascular parkinsonism"], a: 1, exp: "Severe early autonomic failure (orthostatic syncope, urinary retention) disproportionate to the motor symptoms, combined with cerebellar features and poor levodopa response, is the classic picture of MSA. The cerebellar subtype (MSA-C) is particularly suggested by the ataxia." },
+  { cat: "Clinical Integration", q: "A patient has parkinsonism, bilateral proptosis, an 'alien hand' that grasps objects involuntarily, and asymmetric limb apraxia. What is the diagnosis?", opts: ["PD with dementia","Corticobasal degeneration (CBD)","PSP","Huntington's disease"], a: 1, exp: "Alien limb phenomenon combined with asymmetric apraxia and parkinsonism is the clinical hallmark of CBD (corticobasal degeneration). CBD is a tauopathy with frontoparietal cortical degeneration. The cortical signs (alien limb, apraxia, cortical sensory loss) distinguish it from other parkinsonisms." },
+  { cat: "Clinical Integration", q: "A PD patient develops progressive dyskinesias that are most prominent when levodopa levels are at their peak. What is the most appropriate initial management strategy?", opts: ["Discontinue levodopa completely","Reduce individual levodopa dose size and increase dosing frequency, or add amantadine","Add a dopamine agonist at high dose","Perform DBS immediately"], a: 1, exp: "Peak-dose dyskinesias are managed by smoothing the levodopa pharmacokinetic curve: reduce individual dose sizes (to lower peak levels) while increasing frequency (to maintain trough). Amantadine (NMDA antagonist) can specifically reduce peak-dose dyskinesias without worsening parkinsonism." },
+  { cat: "Clinical Integration", q: "A PD patient's partner reports that at night the patient yells, punches, and kicks during sleep, apparently acting out vivid dreams. What is this?", opts: ["Nocturnal panic attacks","REM sleep behaviour disorder — a prodromal PD feature that may predate diagnosis by years","Periodic limb movement disorder","Restless legs syndrome"], a: 1, exp: "REM sleep behaviour disorder (RBD) — loss of normal REM sleep muscle atonia, causing patients to physically act out dreams — is a well-established prodromal feature of synucleinopathies (PD, DLB, MSA). It can precede motor symptoms by a decade or more and is a strong predictive marker." },
+
+  // --- PHARMACOLOGY EXTRA ---
+  { cat: "Treatment", q: "Apomorphine is a dopamine agonist used in PD. What is its clinical role and route of administration?", opts: ["Oral tablet for early PD","Subcutaneous injection or infusion for rescue therapy or continuous use in advanced fluctuations","Intramuscular injection for acute dystonic reactions","Intravenous infusion for acute PD crisis"], a: 1, exp: "Apomorphine is a potent dopamine agonist given subcutaneously — either as a rescue pen injection for acute off periods, or as a continuous subcutaneous infusion for advanced motor fluctuations. It is not given orally (extensive first-pass metabolism). Rotigotine is the transdermal dopamine agonist (patch)." },
+  { cat: "Treatment", q: "Rotigotine differs from pramipexole and ropinirole in which important pharmacokinetic way?", opts: ["It has a shorter half-life requiring 4 times daily dosing","It is delivered transdermally via a patch — providing continuous drug delivery with once daily application","It must be given with food to avoid nausea","It is the only dopamine agonist that crosses the BBB"], a: 1, exp: "Rotigotine is delivered as a transdermal patch applied once daily. This provides continuous drug delivery (avoiding oral peaks and troughs) and is useful in patients who have swallowing difficulties or significant GI motility problems affecting oral drug absorption." },
+  { cat: "Treatment", q: "Which anticholinergic side-effect profile makes these drugs particularly problematic in elderly PD patients?", opts: ["Hepatotoxicity and QT prolongation","Cognitive impairment, confusion, urinary retention, dry mouth, constipation — all common in elderly","Peripheral neuropathy","Hypertensive crises"], a: 1, exp: "Anticholinergics (trihexyphenidyl, benztropine) cause a range of muscarinic side-effects: cognitive impairment, confusion, memory problems, urinary retention, dry mouth, constipation, and blurred vision. These effects are particularly problematic and potentially dangerous in elderly patients, where anticholinergics are generally avoided." },
+  { cat: "Treatment", q: "When adding a COMT inhibitor to levodopa, why must the levodopa dose often be reduced?", opts: ["COMT inhibitors increase levodopa absorption from the gut","COMT inhibitors extend levodopa's duration of action, effectively increasing total levodopa exposure — without dose reduction dyskinesias may worsen","COMT inhibitors block dopamine receptors, requiring less levodopa","COMT inhibitors cause hepatotoxicity that reduces levodopa metabolism"], a: 1, exp: "COMT inhibitors extend levodopa's half-life by reducing its peripheral breakdown. This increases total levodopa exposure per dose. Without reducing the levodopa dose, peak levels may rise and worsen dyskinesias. The dose reduction is a practical prescribing point often overlooked." },
+
+  // --- MISC CLINICAL ---
+  { cat: "Clinical Integration", q: "You are examining a patient for Parkinsonism. They have bradykinesia. You test wrist rigidity but find nothing. You use the activation manoeuvre — what do you ask them to do and which hand does it affect?", opts: ["Clench the tested hand — rigidity of the same hand is unmasked","Tap the contralateral hand on their thigh — this unmasks rigidity in the tested wrist via basal ganglia overflow","Open and close both hands simultaneously — bilateral activation","Count backwards — activates prefrontal cortex"], a: 1, exp: "The activation manoeuvre involves asking the patient to perform repetitive movements with the CONTRALATERAL limb (e.g. tap the opposite hand on the thigh). This increases basal ganglia motor output bilaterally via overflow, unmasking subtle rigidity in the tested wrist. The key word is contralateral." },
+  { cat: "Clinical Integration", q: "In assessing gait in Parkinsonism, which finding is considered one of the EARLIEST signs before the classic shuffling gait develops?", opts: ["Bilateral arm swing reduction","Unilateral reduced arm swing on the more affected side","En bloc turning","Festination"], a: 1, exp: "Reduced arm swing on the more affected side (unilateral) is often one of the earliest Parkinsonian gait signs, sometimes noticed by family before the patient. The asymmetry reflects the unilateral or predominantly unilateral onset of PD." },
+  { cat: "Clinical Integration", q: "A patient has parkinsonism with lower body predominance — shuffling gait, no arm tremor, no arm rigidity, but difficulty walking. History reveals extensive small vessel disease on MRI. What is the most likely diagnosis?", opts: ["Idiopathic PD","Vascular parkinsonism","MSA","Normal pressure hydrocephalus"], a: 1, exp: "Vascular parkinsonism typically presents with lower body predominance (gait affected most, arms spared), lacks classic rest tremor, progresses step-wise with new vascular events, and is associated with white matter disease on MRI. It does not respond well to levodopa." },
+  { cat: "Phenomenology", q: "A patient has involuntary, sustained posturing of one hand that is specifically worse when they try to write but absent at other times. What type of dystonia is this?", opts: ["Generalised dystonia","Task-specific focal dystonia (writer's cramp)","Tardive dystonia","Cervical dystonia"], a: 1, exp: "Task-specific dystonia occurs only during specific activities — writer's cramp (writing), musician's dystonia (playing an instrument), typist's dystonia. It is a form of focal dystonia that is entirely absent at rest and during other tasks, making it diagnostically striking." },
+  { cat: "Phenomenology", q: "Hemiballismus is considered a severe proximal form of which hyperkinetic movement disorder?", opts: ["Tremor","Dystonia","Chorea","Myoclonus"], a: 2, exp: "Hemiballismus — violent, large-amplitude, flinging movements of the proximal limb — is considered a severe form of chorea. It typically follows a stroke or other lesion in the contralateral subthalamic nucleus. Like chorea, it is random and arrhythmic." },
+  { cat: "Examination", q: "What does dysdiadochokinesia mean and which condition does it suggest?", opts: ["Inability to sustain a voluntary posture — Parkinsonism","Irregular rhythm on alternating hand movements — cerebellar disease","Involuntary mirroring of the examiner's movements — frontal lobe disease","Abnormal finger-nose test with eyes open only — proprioceptive loss"], a: 1, exp: "Dysdiadochokinesia (DDK) is irregular, arrhythmic performance on alternating hand movements (rapid pronation/supination or tapping). It is a cerebellar sign reflecting impaired coordination and timing of agonist/antagonist co-contraction." },
+  { cat: "Atypical Parkinsonisms", q: "PSP is a tauopathy. What specific region's degeneration explains the pathognomonic vertical gaze palsy?", opts: ["Cerebellar vermis","Rostral interstitial nucleus of the MLF (riMLF) in the brainstem","Frontal eye fields","Superior colliculus"], a: 1, exp: "Vertical gaze is controlled by the rostral interstitial nucleus of the medial longitudinal fasciculus (riMLF) in the midbrain. PSP's predominant brainstem tau deposition destroys this nucleus, causing supranuclear vertical gaze palsy — the deficit is 'above' the level of the extraocular muscles (hence supranuclear)." },
+  { cat: "Treatment", q: "Normal pressure hydrocephalus (NPH) classically presents with which triad that can mimic Parkinsonism?", opts: ["Tremor, rigidity, bradykinesia","Gait apraxia, urinary incontinence, dementia (wet, wobbly, wacky)","Falls, dementia, autonomic failure","Chorea, dystonia, cognitive decline"], a: 1, exp: "Normal pressure hydrocephalus presents with the classic triad: gait apraxia (magnetic/shuffling gait), urinary incontinence, and cognitive impairment — remembered as 'wet, wobbly, wacky'. The gait can mimic Parkinsonian gait but is actually a gait apraxia. It is a treatable cause of parkinsonism (CSF shunting)." },
+  { cat: "Diagnosis", q: "Which PD nonmotor symptom is specifically linked to alpha-synuclein deposition in the olfactory bulb?", opts: ["Depression","Constipation","Hyposmia (loss of smell)","REM sleep behaviour disorder"], a: 2, exp: "Hyposmia results from alpha-synuclein deposition in the olfactory bulb — one of the earliest sites of Lewy body pathology in Braak staging of PD. It is a prodromal marker that can precede motor symptoms by years and is tested with validated scratch-and-sniff tests." },
+  { cat: "Examination", q: "Why is bradykinesia considered the MANDATORY feature for diagnosing parkinsonism, rather than tremor?", opts: ["Tremor is too subjective to assess reliably","Tremor is absent in approximately 30% of PD patients; bradykinesia is present in essentially all cases","Tremor only occurs in essential tremor","Bradykinesia is easier to assess at bedside"], a: 1, exp: "Approximately 30% of PD patients do not have a clinically evident resting tremor. Bradykinesia is present in essentially all patients with parkinsonism and is the core feature from which all functional disability arises. Parkinsonism cannot be diagnosed without bradykinesia, even if tremor and rigidity are absent." },
+  { cat: "Treatment", q: "Safinamide differs from other MAO-B inhibitors (selegiline, rasagiline) in which additional mechanism of action?", opts: ["It also inhibits COMT","It also has glutamate (NMDA/AMPA) modulating properties, useful for motor fluctuations","It also acts as a dopamine agonist","It also inhibits acetylcholinesterase"], a: 1, exp: "Safinamide is an MAO-B inhibitor with an additional mechanism: it modulates glutamate release by blocking voltage-gated sodium and calcium channels. This dual mechanism makes it particularly useful as an adjunct to levodopa for motor fluctuations, beyond the simple dopamine-preserving effect of selegiline and rasagiline." }
+];
+
+let qList = [], idx = 0, score = 0, wrongCount = 0, answered = false, selectedCount = 0;
+
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+function selectCount(n) {
+  selectedCount = n;
+  document.querySelectorAll('.q-count-btn').forEach(b => {
+    b.classList.toggle('selected', parseInt(b.dataset.n) === n);
+  });
+  document.getElementById('custom-count').value = '';
+  document.getElementById('selected-count-label').textContent = n + ' question' + (n === 1 ? '' : 's');
+  const btn = document.getElementById('start-quiz-btn');
+  btn.disabled = false;
+  btn.style.opacity = '1';
+  btn.style.cursor = 'pointer';
+}
+
+function onCustomInput() {
+  const val = parseInt(document.getElementById('custom-count').value);
+  document.querySelectorAll('.q-count-btn').forEach(b => b.classList.remove('selected'));
+  const btn = document.getElementById('start-quiz-btn');
+  if (val && val >= 1 && val <= 85) {
+    selectedCount = val;
+    document.getElementById('selected-count-label').textContent = val + ' question' + (val === 1 ? '' : 's');
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    btn.style.cursor = 'pointer';
+  } else {
+    selectedCount = 0;
+    document.getElementById('selected-count-label').textContent = 'none yet';
+    btn.disabled = true;
+    btn.style.opacity = '0.45';
+    btn.style.cursor = 'not-allowed';
+  }
+}
+
+function startQuizWithCount() {
+  if (!selectedCount) return;
+  qList = shuffle(QUIZ_BANK).slice(0, selectedCount);
+  idx = 0; score = 0; wrongCount = 0; answered = false;
+  document.getElementById('quiz-setup').style.display = 'none';
+  document.getElementById('quiz-container').style.display = 'block';
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const q = qList[idx];
+  const total = qList.length;
+  const pct = Math.round((idx / total) * 100);
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = `
+    <div class="quiz-stats">
+      <div class="stat-box"><div class="stat-val">${idx + 1}/${total}</div><div class="stat-lbl">Question</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:var(--accent2)">${score}</div><div class="stat-lbl">Correct</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:var(--danger)">${wrongCount}</div><div class="stat-lbl">Incorrect</div></div>
+      <div class="stat-box"><div class="stat-val">${total - idx}</div><div class="stat-lbl">Remaining</div></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label">${pct}% complete</div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="q-card">
+      <div class="q-category">${q.cat}</div>
+      ${q.q}
+    </div>
+    <div class="opts" id="opts">
+      ${q.opts.map((o, i) => `<button class="opt" id="opt-${i}" onclick="answerQ(${i})">${o}</button>`).join('')}
+    </div>
+    <div id="exp-area"></div>
+  `;
+}
+
+function answerQ(i) {
+  if (answered) return;
+  answered = true;
+  const q = qList[idx];
+  const btns = document.querySelectorAll('.opt');
+  btns.forEach(b => b.disabled = true);
+  btns[q.a].classList.add('correct');
+  const correct = i === q.a;
+  if (correct) score++; else { btns[i].classList.add('wrong'); wrongCount++; }
+  const expArea = document.getElementById('exp-area');
+  expArea.innerHTML = `
+    <div class="explanation ${correct ? 'exp-correct' : 'exp-wrong'}">
+      ${correct ? '&#10003; Correct &mdash; ' : '&#10007; Incorrect &mdash; '}${q.exp}
+    </div>
+    <button class="btn btn-primary" onclick="nextQ()">${idx < qList.length - 1 ? 'Next question &rarr;' : 'See results &rarr;'}</button>
+  `;
+}
+
+function nextQ() {
+  idx++;
+  answered = false;
+  if (idx >= qList.length) showResult();
+  else renderQuiz();
+}
+
+function showResult() {
+  const pct = Math.round((score / qList.length) * 100);
+  let msg, sub;
+  if (pct === 100) { msg = "Perfect score!"; sub = "Outstanding — flawless across every question."; }
+  else if (pct >= 85) { msg = "Excellent performance."; sub = "Strong command of the material."; }
+  else if (pct >= 70) { msg = "Good performance."; sub = "Review the questions you missed and revisit those sections."; }
+  else if (pct >= 50) { msg = "Solid effort."; sub = "Several areas need consolidation — work through the relevant sections then retry."; }
+  else { msg = "Keep at it."; sub = "Work through each section systematically, then retake the quiz."; }
+
+  document.getElementById('quiz-container').innerHTML = `
+    <div class="quiz-result">
+      <div class="result-score">${score}/${qList.length}</div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-sub">${sub} &mdash; ${pct}% correct</div>
+      <div class="result-breakdown">
+        <div class="rb"><span class="rb-val rb-c">${score}</span> correct</div>
+        <div class="rb"><span class="rb-val rb-w">${wrongCount}</span> incorrect</div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="retakeQuiz()">Retake same length (reshuffled)</button>
+        <button class="btn" onclick="backToSetup()">Change question count</button>
+      </div>
+    </div>
+  `;
+}
+
+function retakeQuiz() {
+  qList = shuffle(QUIZ_BANK).slice(0, selectedCount);
+  idx = 0; score = 0; wrongCount = 0; answered = false;
+  renderQuiz();
+}
+
+function backToSetup() {
+  document.getElementById('quiz-container').style.display = 'none';
+  document.getElementById('quiz-container').innerHTML = '';
+  document.getElementById('quiz-setup').style.display = 'block';
+}
+
+document.getElementById('footer-year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
